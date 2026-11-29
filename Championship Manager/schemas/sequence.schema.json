@@ -54,7 +54,8 @@
         "pre_race_briefing",
         "post_race",
         "race_day_announcement",
-        "results_announcement"
+        "results_announcement",
+        "temporary_results"
       ]
     },
     "title": {
@@ -126,7 +127,8 @@
               "next_round_forecast",
               "pre_race_announcement",
               "race_results_announcement",
-              "stewarding_review"
+              "stewarding_review",
+              "temporary_results"
             ]
           },
           "title": {
@@ -346,6 +348,23 @@
         "null"
       ],
       "pattern": "^[a-f0-9]{64}$"
+    },
+    "temporary_snapshot": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "allOf": [
@@ -408,6 +427,33 @@
           "result_snapshot_sha256": {
             "type": "string",
             "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "temporary_results"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "race_date",
+          "temporary_snapshot"
+        ],
+        "properties": {
+          "race_review_complete": {
+            "const": false
+          },
+          "posts": {
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "requires_sequences": {
+            "maxItems": 0
           }
         }
       }

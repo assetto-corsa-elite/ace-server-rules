@@ -35,6 +35,7 @@ The URL is runtime data. Never guess a message ID or substitute a channel-only l
 | Message | Everyone ping |
 | --- | --- |
 | First message of the Practice Highlights sequence in Results | Yes |
+| Single Saturday 19:30 CET Temporary Results message in Results | Yes |
 | Any following practice/forecast message | No |
 | Full pre-race briefing in Results | No |
 | Race-day 09:00 announcement | Yes |
@@ -57,3 +58,7 @@ Apply [STEWARDING.md](STEWARDING.md): add a text-only review after Race Results,
 ## Authoritative owner decisions
 
 [OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and the one-hour owner-response timeout. Apply those decisions before implementing this workflow.
+
+## Saturday Temporary Results
+
+[TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md) adds one Results-channel message with one direct PNG at Saturday 19:30 CET. Keep its temporary qualifying/race classification and team finishing places separate from final points/standings. Everyone is permitted on this one message. Its opening sections identify pending race review, link the usual reports channel with the following Sunday 15:00 CET relative Unix countdown, and announce Sunday-evening final results. It does not replace the existing three-message final-results announcement or its verified review gate.

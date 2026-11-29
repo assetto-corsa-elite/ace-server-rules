@@ -9,6 +9,7 @@ Apply the narrative, whole-field coverage, team storytelling and caustic humour 
 | Practice Highlights | Whole-week practice snapshot, top drivers, fastest models, most laps, notable comparisons and team form | Highlights plus a readable field report when needed |
 | Forecast | Historical form, drivers to watch, team battle, points scenarios, known unknowns | Driver and team sections, points/gaps, actual current-track imagery |
 | Pre-Race Briefing | Important race settings and a compact forecast | Exactly two: Race Essentials; driver and team standings |
+| Temporary Results, Saturday 19:30 CET | Completed qualifying/race summary, full temporary driver classification and team finishing places; report-channel link and Sunday 15:00 CET countdown; final results Sunday evening; no points | Exactly one direct, clearly temporary PNG: podium, gaps, qualifying-to-race flow and team finishes |
 | Qualifying Report | Classified order, gaps, close fights, team performance and relevant preparation | Driver Report; Qualifying Highlights; Team Report |
 | Race Results | Podium, classification, individual and team stories, points impact, supplied review decisions | Podium; complete Classification, with review decision when appropriate |
 | Race Insights | SimResults top-five consistency, position progression, full-field and focused gaps | Consistency; Positions; Gaps; Top-Five Gaps |
@@ -68,3 +69,7 @@ Apply [STEWARDING.md](STEWARDING.md): add a text-only review after Race Results,
 ## Automated steward workflow
 
 [STEWARDING_WORKFLOW.md](STEWARDING_WORKFLOW.md) specifies Sunday 15:00 CET report cutoff, Sunday 23:00 CET finalization, the role-authorized permanent panel, ENTRANTS-backed sanction wizard, automatic verified ACSM application and organizer-tagged results-ready notification. This deadline replaces the prior Sunday 20:00 rule for future live results.
+
+## Saturday temporary publication
+
+Follow [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md). This dedicated temporary package is eligible before race review. Its existence never changes the approval requirements for final Results. Preserve the approved Portimao visual direction, use the canonical nomenclature and calculate the report countdown from each race's date.

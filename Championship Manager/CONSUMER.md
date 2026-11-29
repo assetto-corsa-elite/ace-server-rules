@@ -61,7 +61,7 @@ If an already-sent post changes in GitHub, show `content_changed` beside the sto
 
 ## First connection
 
-CM imports the four historical sequences into its archive view. The current catalog contains zero ready sequences, so initial connection has nothing scheduled to send. Channel mapping, guild emoji binding and driver bindings are completed during CM integration. The repository contains publication data and a reference reader; Discord sending and scheduling will run in CM after that integration.
+CM imports the four historical sequences into its archive view. The Portimao temporary package is now source-ready. A first connection keeps automatic publishing off and must upgrade support for the new phase, validate bindings/destinations and respect delivery history before sending; historical archives remain excluded. Channel mapping, guild emoji binding and driver bindings are completed during CM integration. The repository contains publication data and a reference reader; Discord sending and scheduling will run in CM after that integration.
 
 ## Reference sources
 
@@ -87,3 +87,7 @@ Apply [STEWARDING.md](STEWARDING.md): add a text-only review after Race Results,
 ## Authoritative owner decisions
 
 [OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and the one-hour owner-response timeout. Apply those decisions before implementing this workflow.
+
+## Temporary-results phase extension
+
+Read [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md). Accept `temporary_results` as a separate phase and category, validate its hashed `temporary_snapshot`, and display the temporary status. It requires exactly one text post and one direct PNG, completed event qualifying/race sources, no points, the report link/deadline countdown and Sunday-evening final notice. Native binding and channel checks still apply; final stewarding approval and its one-hour window apply only to the final phases. Reuse stable delivery keys and reconcile ambiguous sends. Before catch-up, suppress this job if final results for the same event have already been delivered. Do not claim this repository implements CM's live collector or delivery worker.

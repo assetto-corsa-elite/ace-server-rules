@@ -159,6 +159,14 @@
       ],
       "known_discord_handle": null,
       "discord_user_id": null
+    },
+    "azzie": {
+      "display_name": "Azzie",
+      "in_game_aliases": [
+        "Azzie"
+      ],
+      "known_discord_handle": null,
+      "discord_user_id": null
     }
   }
 }

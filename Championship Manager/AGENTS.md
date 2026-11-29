@@ -38,3 +38,7 @@ EDITORIAL.md is the canonical visual direction and release checklist; PRODUCTION
 Keep the private per-poster acceptance record required by EDITORIAL.md, including a justified table/list exception and full-size/mobile inspection. Failed visual or nomenclature checks require rework before reporting completion; automated integrity tests alone do not prove editorial quality.
 
 Apply owner clarifications directly in place. Resolve driver aliases internally and use canonical mentions; never add public alias explanations or narrate the owner's correction. Preserve checked markers, bold section headings, verified driver tags and the applicable everyone policy. TEST restrictions apply only to explicit TEST production.
+
+## Saturday temporary results
+
+Read [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md) before producing or integrating this phase. It is one message plus one direct PNG, Saturday 19:30 CET, with no points and clear temporary status. Include the usual report-channel link, a freshly calculated Sunday 15:00 CET relative countdown, and the Sunday-evening final-results notice. Keep the final-review gate on the separate final-results phases.

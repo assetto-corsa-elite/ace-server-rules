@@ -26,7 +26,8 @@ Read `catalog.json` at a resolved commit SHA. Fetch every manifest, text and att
 
 1. Practice Highlights and Forecast, Friday at 19:00 CET.
 2. Pre-Race Briefing, at the explicit time set for that round.
-3. Qualifying Report, Race Results, Stewarding Review, Race Insights, Driver/Team Standings and Next-Round Forecast, available after verified final stewarding by Sunday 23:00 CET; publication follows owner approval or the authorized one-hour no-response window.
+3. Temporary Results, Saturday at 19:30 CET: one post and one direct PNG, no points, pending review, with Sunday 15:00 CET report countdown and Sunday-evening final notice. See [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md).
+4. Qualifying Report, Race Results, Stewarding Review, Race Insights, Driver/Team Standings and Next-Round Forecast, available after verified final stewarding by Sunday 23:00 CET; publication follows owner approval or the authorized one-hour no-response window.
 
 Each sequence carries an explicit timezone-aware `scheduled_at`. The Friday/Sunday settings guide production; they do not create missing content. Pre-race briefing time is still unset because ACE has not supplied a recurring time for it.
 
@@ -36,7 +37,7 @@ Four historical Nordschleife Round 4 sequences are included: the pre-race briefi
 
 Their status is `archived` because they were already delivered for manual publication in this conversation. CM lists them in its archive view and excludes them from automatic delivery. Historical rendering now uses stable mention tokens and structured sections. Race figures, supplied review decision and posters remain grounded in the delivered source packages.
 
-There are currently zero live `ready` sequences. New packages will be added by ChatGPT/Codex with their publication time and promoted to `ready` in one atomic repository commit.
+The Portimao Round 5 temporary package is source `ready` and listed in the catalog. CM must implement the new phase and satisfy runtime bindings/delivery checks before actual automation is active. Historical archives and TEST drafts retain their statuses.
 
 ## Local verification
 

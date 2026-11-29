@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-26T16:09:54.601740+00:00",
+  "generated_at": "2026-11-29T03:26:44.646338+00:00",
   "sequences": [
     {
       "sequence_id": "league04-r04-race-day-announcement",
@@ -100,12 +100,23 @@
       "scheduled_at": "2026-11-22T20:00:00+01:00",
       "path": "TEST/league-04/round-04/announcements/results.sequence.json",
       "sha256": "3735f76420b00ec894e95fa009f716849e210d61cc982e316900f76070c727ec"
+    },
+    {
+      "sequence_id": "league04-r05-temporary-results",
+      "revision": 1,
+      "status": "ready",
+      "phase": "temporary_results",
+      "league_id": "league-04",
+      "round": 5,
+      "scheduled_at": "2026-11-28T19:30:00+01:00",
+      "path": "sequences/league-04/round-05/temporary-results/sequence.json",
+      "sha256": "976cbfd10296a4cdd307bb6bf4a9d7bd8c4e16a9f646429b256e7c6601e33136"
     }
   ],
   "config_sha256": {
     "config/emojis.json": "eab5084336a0781cb9422153171c371ab1fd59a455c67f7dadda8fe753a948dd",
-    "config/identities.json": "54100039e6774d615d0884665726d142d3b5346b1e0d2509cda4f39829561d4d",
-    "config/publication.json": "24db12da3e02921c902a11cbafa6b1e4dccc3de25d58b9cb2a83f097ecfbe87c",
+    "config/identities.json": "1763b97e761c9d68e98efaed0387fc93ba623b988211eda5fa5bf6b67815b2f9",
+    "config/publication.json": "3f3b8cba833211f28e5a65f7b1d85c0f33d04e31fa5c7102722005ca9d13d6c3",
     "config/stewarding.json": "858654d409a722a0db66cae024fe1943110267009097416c6d371b4cf2820b75"
   },
   "stewarding_history": {

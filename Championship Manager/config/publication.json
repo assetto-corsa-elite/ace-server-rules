@@ -45,9 +45,29 @@
         "race_results_announcement"
       ],
       "messages": 3
+    },
+    "temporary_results": {
+      "weekday": "SATURDAY",
+      "local_time": "19:30",
+      "timezone": "CET",
+      "trigger": "completed_qualifying_and_race_snapshots",
+      "categories": [
+        "temporary_results"
+      ],
+      "messages": 1,
+      "posters": 1,
+      "requires_final_review": false,
+      "reports_channel_url": "https://discord.com/channels/1276983338774695987/1462477538378125558",
+      "report_cutoff": {
+        "weekday": "SUNDAY",
+        "local_time": "15:00",
+        "timezone": "CET",
+        "discord_format": "R"
+      },
+      "final_results_notice": "Final results will be posted Sunday evening."
     }
   },
-  "schedule_rule": "Friday production/publication follows its explicit timestamp. Post-race availability requires owner-finalized review, verified application and refreshed assets by Sunday 23:00 CET. Publication then requires owner approval or expiry of the acknowledged ready revision notification window (3,600 seconds without owner response). Results announcements wait for complete Results delivery. scheduled_at is only the earliest permitted release and does not bypass these gates.",
+  "schedule_rule": "Friday production/publication follows its explicit timestamp. Post-race availability requires owner-finalized review, verified application and refreshed assets by Sunday 23:00 CET. Publication then requires owner approval or expiry of the acknowledged ready revision notification window (3,600 seconds without owner response). Results announcements wait for complete Results delivery. scheduled_at is only the earliest permitted release and does not bypass these gates. Temporary results are a separate Saturday 19:30 CET stage, using completed qualifying/race snapshots and no championship points; they do not wait for the final review gate.",
   "category_order": [
     "practice_highlights",
     "forecast",
@@ -59,7 +79,8 @@
     "standings",
     "next_round_forecast",
     "pre_race_announcement",
-    "race_results_announcement"
+    "race_results_announcement",
+    "temporary_results"
   ],
   "destination_key": "results",
   "max_content_utf16_units": 2000,
@@ -81,7 +102,8 @@
     "practice_highlights": "first message of practice sequence only",
     "pre_race_announcement": "first message on race day at 09:00 CET",
     "race_results_announcement": "first text message only",
-    "all_other_messages": false
+    "all_other_messages": false,
+    "temporary_results": "single temporary-results message only"
   },
   "post_race_release_gate": "Organizer-supplied approved final decisions; verified ACSM time/points application; refreshed official snapshots and dependent content.",
   "stewarding_deadlines": {

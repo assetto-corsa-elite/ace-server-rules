@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "sequence_id": "league04-r05-temporary-results",
+  "revision": 1,
+  "status": "ready",
+  "league_id": "league-04",
+  "round": 5,
+  "track": "Portimao",
+  "phase": "temporary_results",
+  "title": "Portimao — Temporary Results",
+  "scheduled_at": "2026-11-28T19:30:00+01:00",
+  "expires_at": null,
+  "race_review_complete": false,
+  "race_date": "2026-11-28",
+  "requires_sequences": [],
+  "temporary_snapshot": {
+    "path": "sequences/league-04/round-05/temporary-results/sources.json",
+    "sha256": "41307d013fbef47c52ee5ba62d18a8d5b0a9280d98155692f93e42824fe30a5b"
+  },
+  "posts": [
+    {
+      "post_id": "league04-r05-temporary-results",
+      "order": 1,
+      "category": "temporary_results",
+      "title": "Temporary qualifying and race results",
+      "destination_key": "results",
+      "kind": "text",
+      "mention_everyone": true,
+      "content": {
+        "path": "sequences/league-04/round-05/temporary-results/01-temporary-results.txt",
+        "sha256": "fcba4e56a94939e743bd15854dc14817d5e2eff2cd35775c9cb5b7c3e1dd157f",
+        "format": "cm-template-v1"
+      },
+      "attachments": [
+        {
+          "path": "sequences/league-04/round-05/temporary-results/assets/01_PORTIMAO_TEMPORARY_RESULTS.png",
+          "filename": "01_PORTIMAO_TEMPORARY_RESULTS.png",
+          "sha256": "155d97421c8e627916483e986e1c30107d2de0a4b7814f34429e7bef82b1081c",
+          "size_bytes": 809180,
+          "content_type": "image/png",
+          "description": "Portimao temporary qualifying, race and team finishes; pending race review",
+          "role": "temporary_results"
+        }
+      ],
+      "presentation": {
+        "mode": "direct"
+      }
+    }
+  ]
+}

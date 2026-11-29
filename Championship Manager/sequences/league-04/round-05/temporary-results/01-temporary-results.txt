@@ -1,0 +1,47 @@
+# ⚡ PORTIMAO — TEMPORARY RESULTS ⚡
+
+{{emoji:checked}} ⏳ **PENDING RACE REVIEW**
+Temporary qualifying and race results. Classification may change.
+**Final results will be posted Sunday evening.**
+
+{{emoji:checked}} 📝 **RACE REPORTS**
+You have until **Sunday 15:00 CET** — **<t:1795960800:R>** — to file your report as usual in [Race Reports](https://discord.com/channels/1276983338774695987/1462477538378125558).
+
+{{emoji:checked}} ⏱️ **QUALIFYING — TOP 3**
+1. {{driver:lilcoughdrop}} — **1:40.492**
+2. {{driver:kaas}} — **+0.539s**
+3. {{driver:eugene}} — **+0.981s**
+
+{{emoji:checked}} 🏁 **TEMPORARY RACE RESULTS**
+1. {{driver:eugene}} — 1:02:20.028
+2. {{driver:kaas}} — +2.651s
+3. {{driver:versthappening}} — +3.330s
+4. {{driver:dragos}} — +40.843s
+5. {{driver:vanilla}} — +43.516s
+6. {{driver:lilcoughdrop}} — +43.640s
+7. {{driver:vern}} — +58.567s
+8. {{driver:muchacho}} — +66.942s
+9. {{driver:greez}} — +94.705s
+10. {{driver:andy_thompson}} — +1 lap
+11. {{driver:otherside}} — +1 lap
+12. {{driver:azzie}} — +2 laps
+13. {{driver:noob_doc}} — +3 laps
+14. {{driver:old_fella}} — +4 laps
+15. {{driver:cyber}} — +4 laps
+16. {{driver:banana}} — +31 laps
+
+{{emoji:checked}} 🤝 **TEAM FINISHES**
+MMMNuts — P1 / P11
+Blue Hue Racing — P2 / P4
+The Heart of Binning — P3 / P14
+Burnout\_Baddies — P5 / P16
+Pirates of the Carribean — P6
+Sawit Racing — P7
+ACE BRB SQUAD — P8 / P15
+Lambda Racing — P9
+Damsels in Distress — P10
+TétisMotorsport — P12
+GrassMowers — P13
+
+{{emoji:checked}} 📊 **COMPLETE CLASSIFICATION**
+Full qualifying order and temporary race classification are on the poster.

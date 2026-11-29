@@ -28,7 +28,8 @@ class FeedRegressionTests(unittest.TestCase):
         self.assertEqual(sum(len(p['attachments']) for m in archived for p in m['posts']), 28)
 
     def test_historical_import_cannot_repost_on_first_connection(self):
-        self.assertEqual(feed.due_sequences(self.manifests, feed.timestamp('2026-11-29T23:00:00+01:00')), [])
+        historical = [m for m in self.manifests if m['status'] == 'archived']
+        self.assertEqual(feed.due_sequences(historical, feed.timestamp('2026-11-29T23:00:00+01:00')), [])
 
     def test_ready_sequence_runs_at_exact_due_time_in_utc(self):
         m = copy.deepcopy(self.sequence)

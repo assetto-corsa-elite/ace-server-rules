@@ -6,7 +6,7 @@ import argparse
 import hashlib
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 TOKEN = re.compile(r"\{\{(driver|emoji|link):([a-z0-9_]+)\}\}")
@@ -14,7 +14,7 @@ SNOWFLAKE = re.compile(r"[0-9]{17,20}\Z")
 STATES = {"draft", "ready", "archived", "cancelled"}
 CATEGORIES = ["practice_highlights", "forecast", "pre_race_briefing", "qualifying_report",
               "race_results", "stewarding_review", "race_insights", "standings", "next_round_forecast",
-              "pre_race_announcement", "race_results_announcement"]
+              "pre_race_announcement", "race_results_announcement", "temporary_results"]
 BAD_TEXT = ("\ufffd", "â€", "Ã©", "Ã¨", "ð\x9f", "&nbsp;", "&#", "\\n")
 
 
@@ -127,6 +127,7 @@ def validate(root: Path) -> tuple[dict, list[dict]]:
                 raise FeedError(f"Catalog/manifest disagreement: {field}")
         validate_sequence_metadata(manifest)
         validate_stewarding_gate(root, manifest)
+        validate_temporary_results(root, manifest)
         sid = manifest["sequence_id"]
         if sid in sequence_ids or manifest["status"] not in STATES:
             raise FeedError("Duplicate sequence or invalid status")
@@ -270,6 +271,7 @@ def validate_sequence_metadata(manifest: dict) -> None:
         "post_race": ["qualifying_report", "race_results", "stewarding_review", "race_insights", "standings", "next_round_forecast"],
         "race_day_announcement": ["pre_race_announcement"],
         "results_announcement": ["race_results_announcement"],
+        "temporary_results": ["temporary_results"],
     }
     phase = manifest.get("phase")
     if phase not in expected:
@@ -289,6 +291,67 @@ def validate_sequence_metadata(manifest: dict) -> None:
         local = scheduled.astimezone(cet)
         if local.date().isoformat() != date or (local.hour, local.minute, local.second) != (9, 0, 0):
             raise FeedError("Race announcement must be on race_date at 09:00 CET")
+
+
+def temporary_results_times(race_date: str) -> tuple[datetime, datetime]:
+    """Owner's fixed CET cadence; do not silently substitute summer CEST."""
+    try:
+        day = datetime.strptime(race_date, "%Y-%m-%d")
+    except (ValueError, TypeError) as exc:
+        raise FeedError("Temporary results require a Saturday race_date") from exc
+    if day.weekday() != 5:
+        raise FeedError("Temporary results require a Saturday race_date")
+    cet = timezone(timedelta(hours=1))
+    scheduled = day.replace(hour=19, minute=30, tzinfo=cet)
+    deadline = (day + timedelta(days=1)).replace(hour=15, tzinfo=cet)
+    return scheduled, deadline
+
+
+def validate_temporary_results(root: Path, manifest: dict) -> None:
+    if manifest.get("phase") != "temporary_results":
+        return
+    scheduled, deadline = temporary_results_times(manifest.get("race_date"))
+    if timestamp(manifest.get("scheduled_at")) != scheduled:
+        raise FeedError("Temporary results must start Saturday at 19:30 CET")
+    posts = manifest.get("posts", [])
+    if (len(posts) != 1 or posts[0].get("kind") != "text"
+            or posts[0].get("category") != "temporary_results"
+            or len(posts[0].get("attachments", [])) != 1
+            or posts[0].get("presentation", {}).get("mode") != "direct"):
+        raise FeedError("Temporary results require one text post with one direct PNG")
+    if manifest.get("race_review_complete") is not False or manifest.get("stewarding_review"):
+        raise FeedError("Temporary results must stay separate from final review approval")
+    if manifest.get("requires_sequences"):
+        raise FeedError("Temporary results must not wait for a final-results sequence")
+    reference = manifest.get("temporary_snapshot")
+    if not isinstance(reference, dict):
+        raise FeedError("Temporary results require a completed-session snapshot")
+    snapshot = json.loads(checked_bytes(root, reference).decode("utf-8"))
+    if (snapshot.get("league_id"), snapshot.get("round"), snapshot.get("race_date")) != (
+            manifest["league_id"], manifest["round"], manifest["race_date"]):
+        raise FeedError("Temporary source snapshot belongs to a different event")
+    for field, kind in (("qualifying", "QUALIFY"), ("race", "RACE")):
+        session = snapshot.get(field, {})
+        if (session.get("session_type") != kind or session.get("completed") is not True
+                or not session.get("classification")
+                or not re.fullmatch(r"[a-f0-9]{64}", session.get("sha256", ""))):
+            raise FeedError("Temporary results need both completed qualifying and race exports")
+        source_time = timestamp(session.get("date"))
+        if source_time.astimezone(scheduled.tzinfo).date() != scheduled.date():
+            raise FeedError("Temporary source session belongs to a different race day")
+    if timestamp(snapshot.get("report_deadline")) != deadline:
+        raise FeedError("Report deadline must be Sunday at 15:00 CET")
+    content = checked_bytes(root, posts[0]["content"]).decode("utf-8")
+    report_url = snapshot.get("report_channel_url", "")
+    if (not re.fullmatch(r"https://discord\.com/channels/[0-9]{17,20}/[0-9]{17,20}", report_url)
+            or report_url not in content
+            or f"<t:{int(deadline.timestamp())}:R>" not in content
+            or "TEMPORARY RESULTS" not in content
+            or "pending race review" not in content.lower()
+            or "final results will be posted sunday evening" not in content.lower()):
+        raise FeedError("Temporary post needs its status, report link/countdown and Sunday evening notice")
+    if re.search(r"\b\d+\s*(?:pts?|points?)\b", content, re.IGNORECASE):
+        raise FeedError("Temporary results must not publish points")
 
 
 def validate_dependencies(manifests: list[dict]) -> None:
@@ -343,7 +406,7 @@ def validate_presentation(post: dict) -> None:
         return
     if mode != "carousel":
         raise FeedError("Unknown presentation mode")
-    if post["category"] in {"practice_highlights", "pre_race_briefing", "race_results", "standings", "forecast", "next_round_forecast", "pre_race_announcement"}:
+    if post["category"] in {"practice_highlights", "pre_race_briefing", "race_results", "standings", "forecast", "next_round_forecast", "pre_race_announcement", "temporary_results"}:
         raise FeedError("This category keeps its posters directly visible")
     if post["category"] == "race_results_announcement" and post["order"] != 3:
         raise FeedError("Only the third results announcement is a carousel")
@@ -390,7 +453,7 @@ def validate_post_policy(post: dict) -> None:
     if post["destination_key"] != ("announcements" if announcement else "results"):
         raise FeedError("Message routed to the wrong logical channel")
     must_ping = post["order"] == 1 and post["category"] in {
-        "practice_highlights", "pre_race_announcement", "race_results_announcement"}
+        "practice_highlights", "pre_race_announcement", "race_results_announcement", "temporary_results"}
     if post.get("mention_everyone") is not must_ping:
         raise FeedError("Invalid everyone policy")
     if post["kind"] == "media" and post["mention_everyone"]:

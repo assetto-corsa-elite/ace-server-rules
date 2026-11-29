@@ -14,6 +14,7 @@ This is the editorial standard for future Automatic Result Post production. Appl
 | Race Insights | Explain how the race developed using lap data, gaps, consistency and verified observations. |
 | Standings | Explain what changed in both championships and which gaps now matter. |
 | Next-Round Forecast | Carry the consequences forward into specific questions for the next circuit. |
+| Temporary Results | Give the first provisional qualifying/race outcome, complete driver and team finishes without points, the report deadline/countdown and Sunday-evening final notice. Mark both post and poster temporary. |
 | Announcements | Give the outcome or essentials quickly and encourage opening the full Results sequence. |
 
 Repeating a number is justified when it serves a new purpose. For example, the winning margin describes the finish in Results; its evolution over laps can support an explanation in Insights. Remove repeated paragraphs and interchangeable transitions.
@@ -135,3 +136,7 @@ These editorial checks supplement the automated integrity and syntax tests. Huma
 Before calling a new package complete, keep a private production record for each final poster: its filename, sporting purpose, chosen visual composition, any necessary table/list exception, source grounding, and full-size/mobile visual inspection result. Record the nomenclature and in-place-correction checks for the accompanying posts. This record is working evidence, not another public post or poster caption.
 
 A failed visual or nomenclature check requires rework before delivery. Passing hashes, PNG signatures, message lengths or regression tests does not establish editorial acceptance. Do not claim strict adherence from those automated checks alone. Existing archived examples do not override this direction and are not evidence that repeating their layout is acceptable.
+
+## Temporary-results visual reference
+
+For the new Saturday 19:30 CET stage, preserve the owner-approved Portimao composition: actual podium liveries, proportionate finishing gaps, complete qualifying-to-race rank flow and paired team finishing-place marks. One direct poster, prominent TEMPORARY RESULTS and pending-review status, no championship points or standings. The report deadline and Sunday-evening final notice belong in the accompanying post per TEMPORARY_RESULTS.md; they do not require replacing the approved poster.
