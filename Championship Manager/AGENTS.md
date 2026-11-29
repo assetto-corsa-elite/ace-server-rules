@@ -42,3 +42,7 @@ Apply owner clarifications directly in place. Resolve driver aliases internally 
 ## Saturday temporary results
 
 Read [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md) before producing or integrating this phase. It is one message plus one direct PNG, Saturday 19:30 CET, with no points and clear temporary status. Include the usual report-channel link, a freshly calculated Sunday 15:00 CET relative countdown, and the Sunday-evening final-results notice. Keep the final-review gate on the separate final-results phases.
+
+## Shared writing engine and native Discord markup
+
+Read [DISCORD_RENDERING.md](DISCORD_RENDERING.md) before changing generation, exports or send/edit formatting. All phases, manual copy and TEST share `tools/feed.py` serialization. Preserve literal `d_` and native mentions; never strip/escape native-token underscores or emit literal emoji shortcodes as final output. Require the common final boundary on create and edit. Repair existing messages through their ledger IDs with mentions suppressed. Actual published-view evidence is required before claiming live resolution.

@@ -4,7 +4,6 @@ from pathlib import Path
 import argparse
 import importlib.util
 import json
-import re
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('cm_feed_test_reference', ROOT / 'tools/feed.py')
@@ -23,29 +22,14 @@ def render_test(root, manifest, post, bindings, page=0):
     if manifest['status'] != 'draft':
         raise feed.FeedError('This manual-only fixture must remain draft')
     feed.validate_post_policy(post)
-    text = ''
-    if post['kind'] == 'text':
-        text = feed.checked_bytes(root, post['content']).decode('utf-8')
-        registry = feed.read_json(root / 'config/identities.json')['drivers']
-        emojis = feed.read_json(root / 'config/emojis.json')['emojis']
-        feed.validate_template(text, registry, emojis, post['mention_everyone'])
-        def replace(match):
-            kind, key = match.groups()
-            if kind == 'driver':
-                # Plain display names only; never look up or emit a driver's snowflake.
-                return registry[key]['display_name'].replace('_', '\\_')
-            if kind == 'link':
-                value = bindings.get('links', {}).get(key)
-                if not isinstance(value, str) or not re.fullmatch(r'https://discord\.com/channels/[0-9]{17,20}/[0-9]{17,20}/[0-9]{17,20}', value):
-                    raise feed.FeedError('Resolve TEST results_start from TEST delivery receipts')
-                return value
-            value = bindings.get('emojis', {}).get(key, {})
-            ident, name = value.get('id'), value.get('name')
-            if not isinstance(ident, str) or not feed.SNOWFLAKE.fullmatch(ident) or name != emojis[key]['name']:
-                raise feed.FeedError('Bind verified checked emoji in CM before TEST rendering')
-            return '<' + ('a' if value.get('animated') else '') + ':' + name + ':' + ident + '>'
-        text = feed.TOKEN.sub(replace, text)
-    payload = {'content': MARKER + ('\n' + text if text else ''), 'allowed_mentions': dict(NO_MENTIONS)}
+    text = feed.checked_bytes(root, post['content']).decode('utf-8') if post['kind'] == 'text' else ''
+    payload = feed.render_template(
+        text,
+        feed.read_json(root / 'config/identities.json')['drivers'],
+        feed.read_json(root / 'config/emojis.json')['emojis'],
+        bindings, driver_mode='names', prefix=MARKER,
+        link_context='TEST delivery receipts',
+    )
     if any(token in payload['content'] for token in ['@everyone', '@here', '<@']):
         raise feed.FeedError('TEST output must not contain a player, role or mass mention')
     if feed.utf16_units(payload['content']) > 2000:

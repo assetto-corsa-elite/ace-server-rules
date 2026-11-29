@@ -91,3 +91,7 @@ Apply [STEWARDING.md](STEWARDING.md): add a text-only review after Race Results,
 ## Temporary-results phase extension
 
 Read [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md). Accept `temporary_results` as a separate phase and category, validate its hashed `temporary_snapshot`, and display the temporary status. It requires exactly one text post and one direct PNG, completed event qualifying/race sources, no points, the report link/deadline countdown and Sunday-evening final notice. Native binding and channel checks still apply; final stewarding approval and its one-hour window apply only to the final phases. Reuse stable delivery keys and reconcile ambiguous sends. Before catch-up, suppress this job if final results for the same event have already been delivered. Do not claim this repository implements CM's live collector or delivery worker.
+
+## Shared renderer and final send/edit boundary
+
+[DISCORD_RENDERING.md](DISCORD_RENDERING.md) is mandatory. `render` and `render_manual` now share `render_template` and `native_emoji`; the TEST renderer reuses that engine too. Native markup must remain intact after substitution. `finalize_discord_content` can restore a damaged emoji name only by its already-bound ID and rejects token-count/identity/delimiter corruption. Route the actual create/edit boundary through this contract and do not apply another escaping/underscore transform afterwards. Verify the published message, not only the edit UI. Historical repairs edit stored message IDs with mentions suppressed.

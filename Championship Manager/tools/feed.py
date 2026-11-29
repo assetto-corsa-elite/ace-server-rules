@@ -460,48 +460,124 @@ def validate_post_policy(post: dict) -> None:
         raise FeedError("Media follow-ups cannot ping everyone")
 
 
+def native_emoji(binding: dict, expected_name: str) -> str:
+    """Serialize the bound guild emoji, preserving every underscore literally."""
+    ident, name = binding.get("id"), binding.get("name")
+    animated = binding.get("animated", False)
+    if (not isinstance(ident, str) or not SNOWFLAKE.fullmatch(ident)
+            or not isinstance(name, str) or name != expected_name
+            or not re.fullmatch(r"[A-Za-z0-9_]{2,32}", name)
+            or type(animated) is not bool):
+        raise FeedError("Resolve destination guild emoji with its exact name, ID and animation flag")
+    return f"<{'a' if animated else ''}:{name}:{ident}>"
+
+
+def finalize_discord_content(content: str, *, emoji_tokens: list[str], mention_ids: list[str]) -> str:
+    """Last boundary for both create and edit; repair names only for already-bound emoji IDs.
+
+    Counts/IDs must come from canonical rendering, never from a damaged copy of the text.
+    Unrecognized IDs, lost delimiters and HTML/double escaping fail before transmission.
+    """
+    canonical = {}
+    for token in emoji_tokens:
+        match = re.fullmatch(r"<a?:[A-Za-z0-9_]{2,32}:([0-9]{17,20})>", token)
+        if not match:
+            raise FeedError("Expected a canonical native emoji token")
+        if match[1] in canonical and canonical[match[1]] != token:
+            raise FeedError("Conflicting bindings for one emoji ID")
+        canonical[match[1]] = token
+
+    # A historical damaged name such as d or d\\_ is recoverable only by a known bound ID.
+    def restore(match):
+        ident = match[1]
+        if ident not in canonical:
+            raise FeedError("Outgoing custom emoji ID is not bound to this rendering")
+        return canonical[ident]
+
+    content = re.sub(r"<a?:[^:\n<>]+:([0-9]{17,20})>", restore, content)
+    actual_emojis = re.findall(r"<a?:[A-Za-z0-9_]{2,32}:[0-9]{17,20}>", content)
+    actual_mentions = re.findall(r"<@([0-9]{17,20})>", content)
+    if sorted(actual_emojis) != sorted(emoji_tokens) or sorted(actual_mentions) != sorted(mention_ids):
+        raise FeedError("Discord tokens were escaped, stripped or changed after rendering")
+    stripped = re.sub(r"<a?:[A-Za-z0-9_]{2,32}:[0-9]{17,20}>|<@[0-9]{17,20}>", "", content)
+    if ("{{" in content or "}}" in content or "<:" in stripped or "<a:" in stripped
+            or "<@" in stripped or re.search(r"&(?:lt|gt);|&#(?:0*60|x0*3c);", content, re.IGNORECASE)
+            or re.search(r"\\[<>]|<\\[:@]", content)
+            or re.search(r":d_?:", stripped)):
+        raise FeedError("Unresolved or malformed Discord markup in outgoing content")
+    if utf16_units(content) > 2000:
+        raise FeedError("Rendered Discord content exceeds 2,000 UTF-16 units")
+    return content
+
+
+def render_template(content: str, identities: dict, emoji_registry: dict, bindings: dict, *,
+                    mention_everyone: bool = False, driver_mode: str = "native", prefix: str = "",
+                    link_context: str = "delivery ledger") -> dict:
+    """One writing engine for CM, manual copy and TEST. Do not transform its result."""
+    if driver_mode not in {"native", "handles", "names"}:
+        raise FeedError("Unsupported driver rendering mode")
+    if content:
+        validate_template(content, identities, emoji_registry, mention_everyone)
+    mention_ids, emoji_tokens = [], []
+
+    def replacement(match):
+        kind, key = match.groups()
+        if kind == "driver":
+            if driver_mode != "native":
+                driver = identities[key]
+                handle = driver.get("known_discord_handle")
+                if driver_mode == "handles" and handle:
+                    return "@" + handle
+                return driver["display_name"].replace("_", "\\_")
+            value = bindings.get("drivers", {}).get(key)
+            if not isinstance(value, str) or not SNOWFLAKE.fullmatch(value):
+                raise FeedError(f"Resolve driver in CM database: {key}")
+            mention_ids.append(value)
+            return f"<@{value}>"
+        if kind == "link":
+            value = bindings.get("links", {}).get(key)
+            if not isinstance(value, str) or not re.fullmatch(r"https://discord\.com/channels/[0-9]{17,20}/[0-9]{17,20}/[0-9]{17,20}", value):
+                raise FeedError("Resolve results_start from " + link_context)
+            return value
+        value = bindings.get("emojis", {}).get(key, {})
+        token = native_emoji(value, emoji_registry[key]["name"])
+        emoji_tokens.append(token)
+        return token
+
+    # Tokens are substituted last. No subsequent Markdown conversion or escaping.
+    content = TOKEN.sub(replacement, content)
+    if mention_everyone:
+        content = "@everyone\n" + content
+    if prefix:
+        content = prefix + ("\n" + content if content else "")
+    content = finalize_discord_content(content, emoji_tokens=emoji_tokens, mention_ids=mention_ids)
+    return {"content": content,
+            "allowed_mentions": {"parse": ["everyone"] if mention_everyone else [], "users": sorted(set(mention_ids)), "roles": [], "replied_user": False}}
+
+
 def render(root: Path, post: dict, bindings: dict) -> dict:
     """Bindings come from CM's existing driver DB and destination guild emoji lookup."""
     if post['post_id'].startswith('test-'):
         raise FeedError('Use TEST/tools/render_test.py for TEST posts; production rendering is forbidden')
     validate_post_policy(post)
-    if post["kind"] == "media":
-        return {"content": "", "allowed_mentions": {"parse": [], "users": [], "roles": [], "replied_user": False}}
+    content = checked_bytes(root, post["content"]).decode("utf-8") if post["kind"] == "text" else ""
+    return render_template(content, read_json(root / "config/identities.json")["drivers"],
+                           read_json(root / "config/emojis.json")["emojis"], bindings,
+                           mention_everyone=post["mention_everyone"])
+
+
+def render_manual(root: Path, post: dict, bindings: dict) -> dict:
+    """Manual copy shares the engine; actual emoji binding is still required, never a shortcode."""
+    if post['post_id'].startswith('test-'):
+        raise FeedError("Use the dedicated TEST renderer for TEST posts")
+    validate_post_policy(post)
+    content = checked_bytes(root, post["content"]).decode("utf-8") if post["kind"] == "text" else ""
     identities = read_json(root / "config/identities.json")["drivers"]
-    emoji_registry = read_json(root / "config/emojis.json")["emojis"]
-    content = checked_bytes(root, post["content"]).decode("utf-8")
-    validate_template(content, identities, emoji_registry, post["mention_everyone"])
-    mentioned_users = set()
-
-    def replacement(match):
-        kind, key = match.groups()
-        if kind == "driver":
-            value = bindings.get("drivers", {}).get(key)
-            if not isinstance(value, str) or not SNOWFLAKE.fullmatch(value):
-                raise FeedError(f"Resolve driver in CM database: {key}")
-            mentioned_users.add(value)
-            return f"<@{value}>"
-        if kind == "link":
-            value = bindings.get("links", {}).get(key)
-            if not isinstance(value, str) or not re.fullmatch(r"https://discord\.com/channels/[0-9]{17,20}/[0-9]{17,20}/[0-9]{17,20}", value):
-                raise FeedError("Resolve results_start from the delivery ledger")
-            return value
-        value = bindings.get("emojis", {}).get(key, {})
-        emoji_id = value.get("id")
-        name = value.get("name")
-        if not isinstance(emoji_id, str) or not SNOWFLAKE.fullmatch(emoji_id) or name != emoji_registry[key]["name"]:
-            raise FeedError(f"Resolve destination guild emoji: {key}")
-        prefix = "a" if value.get("animated", False) else ""
-        return f"<{prefix}:{name}:{emoji_id}>"
-
-    # Tokens are substituted last. No subsequent Markdown conversion or escaping.
-    content = TOKEN.sub(replacement, content)
-    if post["mention_everyone"]:
-        content = "@everyone\n" + content
-    if utf16_units(content) > 2000:
-        raise FeedError("Rendered Discord content exceeds 2,000 UTF-16 units")
-    return {"content": content,
-            "allowed_mentions": {"parse": ["everyone"] if post["mention_everyone"] else [], "users": sorted(mentioned_users), "roles": [], "replied_user": False}}
+    message = render_template(content, identities, read_json(root / "config/emojis.json")["emojis"],
+                              bindings, mention_everyone=post["mention_everyone"], driver_mode="handles")
+    unresolved = sorted({key for kind, key in TOKEN.findall(content)
+                         if kind == "driver" and not identities[key].get("known_discord_handle")})
+    return {"message": message, "unresolved_driver_keys": unresolved}
 
 
 def delivery_key(guild_id: str, channel_id: str, sequence_id: str, post_id: str) -> str:
@@ -539,7 +615,7 @@ def due_sequences(manifests: list[dict], now: datetime, completed: set[str] | No
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["validate", "list", "plan", "render"])
+    parser.add_argument("command", choices=["validate", "list", "plan", "render", "render-manual"])
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--now", help="Timezone-aware ISO-8601 timestamp for planning")
     parser.add_argument("--bindings", type=Path)
@@ -561,7 +637,8 @@ def main():
                 raise FeedError("render requires --bindings, --sequence-id and --post-id")
             manifest = next(m for m in manifests if m["sequence_id"] == args.sequence_id)
             post = next(p for p in manifest["posts"] if p["post_id"] == args.post_id)
-            output = render(args.root, post, read_json(args.bindings))
+            renderer = render_manual if args.command == "render-manual" else render
+            output = renderer(args.root, post, read_json(args.bindings))
         print(json.dumps(output, ensure_ascii=False, indent=2))
     except (FeedError, KeyError, ValueError, OSError, StopIteration) as exc:
         parser.exit(1, f"Feed error: {exc}\n")

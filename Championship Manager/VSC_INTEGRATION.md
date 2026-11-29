@@ -4,6 +4,8 @@
 
 ## Read first
 
+Read [DISCORD_RENDERING.md](DISCORD_RENDERING.md) for the mandatory shared writing engine and send/edit boundary. The reference code now includes native emoji serialization, late token-damage detection/repair and manual/TEST reuse. Apply it in the actual CM app; documentation/reference changes alone do not patch a local running bot.
+
 Read this file, then OWNER_DECISIONS.md, CONSUMER.md, ANNOUNCEMENTS.md, CAROUSELS.md, STEWARDING.md and STEWARDING_WORKFLOW.md in full. Read [ACSM-Penalties-POST.md](ACSM-Penalties-POST.md) before implementing the ACSM adapter. Read schemas/sequence.schema.json, schemas/stewarding.schema.json and config/*.json for the data contract. Read [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md) for the Saturday 19:30 CET temporary stage and its collection/delivery acceptance checks. PRODUCTION.md and EDITORIAL.md govern authored content. README.md identifies the reference validation commands.
 
 OWNER_DECISIONS.md governs permissions, manual bans, owner finalization and publication approval. This handoff adds the native CM interface and assigns integration responsibilities. The local CM authorization rules below govern desktop actions. Keep the existing publication gates.
@@ -205,3 +207,7 @@ Use a controlled non-production destination and fixture data for initial tests. 
 ## Temporary results integration
 
 Implement the dedicated `temporary_results` phase/category from [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md) using the existing ACSM fetch, import, bindings, worker and delivery ledger. Show its Saturday 19:30 CET time, source-session completion and temporary status separately from final-review readiness. It has one message and one direct PNG; everyone is authorized on that message. No points, final-review prerequisite or one-hour final-approval window applies to it. Preserve all final-stage gates. Compute the following Sunday 15:00 CET `<t:UNIX:R>` report deadline for each round, include the configured usual report-channel URL, and state that final results are posted Sunday evening without guessing an exact hour. Upgrade accepted schema categories and exercise the contract's real TEST delivery checks before claiming activation. Repository delivery alone is not a running CM worker.
+
+## Required native-token rendering fix
+
+Follow DISCORD_RENDERING.md for every CM create/edit path, including all result stages, briefings, announcements, manual export and carousels. Remove transforms that strip underscores or escape serialized native tokens; the observed `<:d:1421989163456004306>` must serialize as the bound `<:d_:1421989163456004306>`. Use `render_template`/`native_emoji` and the final content boundary with expectations retained from canonical rendering. Reject unknown IDs or damaged delimiters. Reuse TEST suppression and driver bindings. Repair known affected messages through the existing ledger without recreating posts or pinging users/everyone. Verify published create and edit results in the TEST destination; an editor preview is insufficient. Preserve existing architecture, permissions and delivery gates.

@@ -73,3 +73,7 @@ Apply [STEWARDING.md](STEWARDING.md): add a text-only review after Race Results,
 ## Saturday temporary publication
 
 Follow [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md). This dedicated temporary package is eligible before race review. Its existence never changes the approval requirements for final Results. Preserve the approved Portimao visual direction, use the canonical nomenclature and calculate the report countdown from each race's date.
+
+## One writing engine for every delivery mode
+
+Use the common renderer in tools/feed.py and follow [DISCORD_RENDERING.md](DISCORD_RENDERING.md). Manual publication must use `render-manual` with the actual emoji binding; deliver its literal UTF-8 content rather than retyping it or replacing the checked token with a shortcode. Native CM and TEST use the same serializer with their own mention policies. Preserve native underscores and bold headings. A valid editor preview is insufficient: live rendering claims require actual published-view evidence.
