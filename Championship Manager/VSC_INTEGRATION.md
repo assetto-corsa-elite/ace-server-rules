@@ -4,6 +4,8 @@
 
 ## Read first
 
+Read [PENALTY_SYSTEM.md](PENALTY_SYSTEM.md) for the current approved public penalty text. Preserve its native animated alert emoji. Keep the existing machine sanction keys and distinguish a no-action review decision from an applied sanction.
+
 Read [DISCORD_RENDERING.md](DISCORD_RENDERING.md) for the mandatory shared writing engine and send/edit boundary. The reference code now includes native emoji serialization, late token-damage detection/repair and manual/TEST reuse. Apply it in the actual CM app; documentation/reference changes alone do not patch a local running bot.
 
 Read this file, then OWNER_DECISIONS.md, CONSUMER.md, ANNOUNCEMENTS.md, CAROUSELS.md, STEWARDING.md and STEWARDING_WORKFLOW.md in full. Read [ACSM-Penalties-POST.md](ACSM-Penalties-POST.md) before implementing the ACSM adapter. Read schemas/sequence.schema.json, schemas/stewarding.schema.json and config/*.json for the data contract. Read [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md) for the Saturday 19:30 CET temporary stage and its collection/delivery acceptance checks. PRODUCTION.md and EDITORIAL.md govern authored content. README.md identifies the reference validation commands.
@@ -216,3 +218,16 @@ Follow DISCORD_RENDERING.md for every CM create/edit path, including all result 
 ## Shared poster engine — mandatory
 
 Read [POSTER_ENGINE.md](POSTER_ENGINE.md) before generating or changing posters. Use `tools/posters.py` with `config/posters.json` for every production mode. Apply the approved Temporary Results design across stages: real skins, data-bearing graphical compositions, restrained exact tables and different original track views between sequences. Retain the round's view-usage state and source registry. Follow the role/data contracts and inspect every final PNG; a generated sidecar starts pending and is not an automatic visual approval. Preserve full-field reports, poster counts, post nomenclature and publication gates. The historical Portimao example is reproducible but is not an automatic delivery package. Actual CM worker integration remains in the CM application.
+
+
+## Current integration completion checklist
+
+Implement these changes in the actual CM application, reusing its existing architecture. First inspect what is already implemented and complete only missing or incorrect paths; feed documentation does not establish runtime completion.
+
+1. Import the latest main snapshot at one resolved commit; read this handoff and its required source documents, including DISCORD_RENDERING.md, TEMPORARY_RESULTS.md, POSTER_ENGINE.md and PENALTY_SYSTEM.md.
+2. Route all text create/edit, manual and TEST paths through the shared renderer/final boundary. Verify the native d_ marker, animated alert emoji where used, driver bindings and stage-specific everyone policy in an actual published TEST message, including after editing it. Repair known affected messages by ledger ID with mentions suppressed.
+3. Use the shared poster producer and all applicable role profiles. Require genuine skins/track sources, rotating track views, proportional data graphics and visual acceptance. Preserve complete reports and required image counts.
+4. Implement the Saturday 19:30 fixed-CET temporary phase: collect completed qualifying/race results for the selected round; one post plus one direct temporary poster; complete driver/team finishes without points; next Sunday 15:00 CET Unix-relative report deadline, usual report link and Sunday-evening final notice. Preserve the separate final-review gates.
+5. Reconcile the native and Discord stewarding interfaces, penalty application/cancellation, cumulative outstanding history and ACSM readback with the existing workflow. Use the approved public wording without inventing automatic judgments or enforcement receipts.
+6. Run the reference checks and actual CM integration tests. Exercise scheduler/restart/delivery-ledger recovery without duplicate publication or penalty application. Use the configured TEST destination for authorized integration delivery, not production channels.
+7. Report implemented files, tests, observed published create/edit evidence, deployment status and any concrete remaining blocker. Claim active automation only after its worker, schedule, bindings and delivery checks are verified. Follow the CM application's existing deployment authorization and owner publication gates.

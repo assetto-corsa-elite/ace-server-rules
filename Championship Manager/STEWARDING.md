@@ -16,6 +16,10 @@ Maintain a neutral, non-stigmatizing tone. Contact telemetry counts can be repea
 
 The Results Announcement's condensed text includes a concise Stewarding Review section. Include the confirmed sanctions and any resulting changes to race/points outcomes. Link to the complete Results sequence in the existing prominent opening section. Its three-message structure remains unchanged.
 
+## Approved public penalty wording
+
+[PENALTY_SYSTEM.md](PENALTY_SYSTEM.md) contains the current owner-approved concise announcement, including no action for racing incidents and the current outstanding/ban progression. Use it instead of the older “Race ban” announcement wording. It does not add a new ACSM sanction type.
+
 ## Organizer-supplied penalty types
 
 The organizer's current list supersedes older descriptions in the reference screenshot.
