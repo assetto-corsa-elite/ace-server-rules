@@ -1,6 +1,7 @@
 # CM consumer contract v1
 
-Read [VSC_INTEGRATION.md](VSC_INTEGRATION.md) first for responsibilities and the required native CM UI. Source readiness and schedule eligibility below do not replace runtime owner approval, its one-hour window, or other publication gates.
+**Current scheduling and approval authority:** read [SCHEDULE.md](SCHEDULE.md). Its owner-confirmed timings and explicit validation/round-closure gates supersede older scheduling or timeout wording.
+Read [VSC_INTEGRATION.md](VSC_INTEGRATION.md) first for responsibilities and the required native CM UI. Source readiness and schedule eligibility below do not replace runtime owner approval, explicit round-review closure, or other publication gates.
 
 ## Fetch and preview
 
@@ -39,7 +40,7 @@ For ordinary posts, send `allowed_mentions` with `parse: []`, an explicit `users
 
 `status=ready` and a due `scheduled_at` make a sequence eligible. `draft`, `archived` and `cancelled` are excluded. Optional `expires_at` is an absolute cutoff. When CM returns after downtime, catch up eligible undelivered messages until that cutoff. With no cutoff, retain overdue messages in the queue.
 
-Use ISO-8601 offsets as the scheduling authority. The production cadence is Friday 19:00 CET and verified-final-stewarding release by Sunday 23:00 CET for League 04 winter rounds. Dates/times in Discord text use Unix timestamps with `t` or `F`. PNG schedules must state their timezone.
+Use ISO-8601 offsets as the scheduling authority. The production cadence is Friday 19:30 CET and verified-final-stewarding release by Sunday 23:00 CET for League 04 winter rounds. Dates/times in Discord text use Unix timestamps with `t` or `F`. PNG schedules must state their timezone.
 
 A post-race sequence requires `race_review_complete=true` when made ready. This records the organizer's review completion. The full Results briefing follows the same-round Practice Insights sequence immediately. The producer sets requires_sequences to that actual pre_race sequence ID and uses its earliest release time for scheduled_at. CM waits for verified completed delivery, not a planned timestamp or source-ready flag. Do not introduce another briefing clock time.
 
@@ -86,11 +87,11 @@ Apply [STEWARDING.md](STEWARDING.md): add a text-only review after Race Results,
 
 ## Authoritative owner decisions
 
-[OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and the one-hour owner-response timeout. Apply those decisions before implementing this workflow.
+[OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and explicit owner round closure. Apply those decisions before implementing this workflow.
 
 ## Temporary-results phase extension
 
-Read [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md). Accept `temporary_results` as a separate phase and category, validate its hashed `temporary_snapshot`, and display the temporary status. It requires exactly one text post and one direct PNG, completed event qualifying/race sources, no points, the report link/deadline countdown and Sunday-evening final notice. Native binding and channel checks still apply; final stewarding approval and its one-hour window apply only to the final phases. Reuse stable delivery keys and reconcile ambiguous sends. Before catch-up, suppress this job if final results for the same event have already been delivered. Do not claim this repository implements CM's live collector or delivery worker.
+Read [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md). Accept `temporary_results` as a separate phase and category, validate its hashed `temporary_snapshot`, and display the temporary status. It requires exactly one text post and one direct PNG, completed event qualifying/race sources, no points, the report link/deadline countdown and Sunday-evening final notice. Native binding and channel checks still apply; explicit owner review closure applies to the final phases. Reuse stable delivery keys and reconcile ambiguous sends. Before catch-up, suppress this job if final results for the same event have already been delivered. Do not claim this repository implements CM's live collector or delivery worker.
 
 ## Shared renderer and final send/edit boundary
 

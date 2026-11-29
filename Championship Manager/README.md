@@ -1,5 +1,6 @@
 # Championship Manager
 
+**Current scheduling and approval authority:** read [SCHEDULE.md](SCHEDULE.md). Its owner-confirmed timings and explicit validation/round-closure gates supersede older scheduling or timeout wording.
 ACE publication feed for Championship Manager. ChatGPT/Codex authors the posts and posters here. CM reads the feed, shows the available sequences in its UI and delivers their messages to Discord in order.
 
 ## Required VSC implementation handoff
@@ -26,10 +27,10 @@ Read `catalog.json` at a resolved commit SHA. Fetch every manifest, text and att
 
 ## Publication sequence
 
-1. Practice Highlights and Forecast, Friday at 19:00 CET.
+1. Friday 19:30 CET: ChatGPT presents the complete pre-race pack here. After explicit owner approval, publish Practice Highlights then Forecast, with 19:30 as earliest release.
 2. Pre-Race Briefing, immediately after the same-round Practice Insights sequence has finished delivery.
 3. Temporary Results, Saturday at 19:30 CET: one post and one direct PNG, no points, pending review, with Sunday 15:00 CET report countdown and Sunday-evening final notice. See [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md).
-4. Qualifying Report, Race Results, Stewarding Review, Race Insights, Driver/Team Standings and Next-Round Forecast, available after verified final stewarding by Sunday 23:00 CET; publication follows owner approval or the authorized one-hour no-response window.
+4. Qualifying Report, Race Results, Stewarding Review, Race Insights, Driver/Team Standings and Next-Round Forecast, available after verified final stewarding by Sunday 23:00 CET; publication starts only after explicit owner closure of the current round review in CM and verified final-content readiness.
 
 Each sequence carries an explicit timezone-aware `scheduled_at`. The Friday/Sunday settings guide production; they do not create missing content. The full briefing has no independent clock time: it follows completed Practice Insights delivery through requires_sequences. Its scheduled_at is an earliest release timestamp, not a substitute for that dependency.
 
@@ -84,7 +85,7 @@ Apply [STEWARDING.md](STEWARDING.md): add a text-only review after Race Results,
 
 ## Authoritative owner decisions
 
-[OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and the one-hour owner-response timeout. Apply those decisions before implementing this workflow.
+[OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and explicit owner round closure. Apply those decisions before implementing this workflow.
 
 ## Complete manual TEST package
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T04:25:29.665985+00:00",
+  "generated_at": "2026-11-29T04:38:36.482505+00:00",
   "sequences": [
     {
       "sequence_id": "league04-r04-race-day-announcement",
@@ -116,8 +116,8 @@
   "config_sha256": {
     "config/emojis.json": "eab5084336a0781cb9422153171c371ab1fd59a455c67f7dadda8fe753a948dd",
     "config/identities.json": "1763b97e761c9d68e98efaed0387fc93ba623b988211eda5fa5bf6b67815b2f9",
-    "config/publication.json": "756e891146d8353fbf0a78cf82339693f63ea10ece09b4831e1893436dd1ae9c",
-    "config/stewarding.json": "858654d409a722a0db66cae024fe1943110267009097416c6d371b4cf2820b75"
+    "config/publication.json": "4591b351d120d74c041a7973e62a4ef6b732d68ddbc2ff81a37fbe9178077c6c",
+    "config/stewarding.json": "b4a28e98a6b054a5eae61589516847a918d9af61e90ec7567b24b074dc090d06"
   },
   "stewarding_history": {
     "path": "stewarding/history.json",

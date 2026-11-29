@@ -1,5 +1,6 @@
 # Automatic Result Post production requirements
 
+**Current scheduling and approval authority:** read [SCHEDULE.md](SCHEDULE.md). Its owner-confirmed timings and explicit validation/round-closure gates supersede older scheduling or timeout wording.
 Apply the narrative, whole-field coverage, team storytelling and caustic humour requirements in [EDITORIAL.md](EDITORIAL.md) to every new package.
 
 ## Sequence and composition

@@ -365,6 +365,33 @@
         }
       },
       "additionalProperties": false
+    },
+    "owner_approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "revision",
+        "approved_at",
+        "content_sha256"
+      ],
+      "properties": {
+        "mode": {
+          "const": "explicit_owner_confirmation"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
     }
   },
   "allOf": [
@@ -456,6 +483,31 @@
             "maxItems": 0
           }
         }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ready"
+          },
+          "phase": {
+            "enum": [
+              "pre_race",
+              "pre_race_briefing",
+              "race_day_announcement"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "phase"
+        ]
+      },
+      "then": {
+        "required": [
+          "owner_approval"
+        ]
       }
     }
   ]

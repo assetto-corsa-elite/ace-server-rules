@@ -61,6 +61,26 @@ def timestamp(value: str) -> datetime:
     return parsed
 
 
+OWNER_APPROVAL_PHASES = {"pre_race", "pre_race_briefing", "race_day_announcement"}
+
+
+def owner_approval_fingerprint(manifest: dict) -> str:
+    """Bind explicit approval to the full supplied package; draft -> ready is permitted."""
+    content = {key: value for key, value in manifest.items() if key not in {"owner_approval", "status"}}
+    return digest(json.dumps(content, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+
+
+def validate_owner_approval(manifest: dict) -> None:
+    if manifest.get("phase") not in OWNER_APPROVAL_PHASES or manifest.get("status") != "ready":
+        return
+    approval = manifest.get("owner_approval")
+    if not isinstance(approval, dict) or approval.get("mode") != "explicit_owner_confirmation":
+        raise FeedError("Pre-race pack requires explicit owner approval; no timeout approval")
+    if approval.get("revision") != manifest.get("revision") or approval.get("content_sha256") != owner_approval_fingerprint(manifest):
+        raise FeedError("Owner approval does not match this package version")
+    timestamp(approval.get("approved_at"))
+
+
 def utf16_units(text: str) -> int:
     return len(text.encode("utf-16-le")) // 2
 
@@ -126,6 +146,7 @@ def validate(root: Path) -> tuple[dict, list[dict]]:
             if manifest[field] != entry[field]:
                 raise FeedError(f"Catalog/manifest disagreement: {field}")
         validate_sequence_metadata(manifest)
+        validate_owner_approval(manifest)
         validate_stewarding_gate(root, manifest)
         validate_temporary_results(root, manifest)
         sid = manifest["sequence_id"]
@@ -599,6 +620,9 @@ def due_sequences(manifests: list[dict], now: datetime, completed: set[str] | No
             continue
         if manifest["status"] != "ready":
             continue
+        validate_owner_approval(manifest)
+        if manifest.get("phase") in OWNER_APPROVAL_PHASES and timestamp(manifest["owner_approval"]["approved_at"]) > now:
+            raise FeedError("Owner approval cannot occur in the future")
         if manifest["phase"] == "post_race" and manifest.get("race_review_complete") is not True:
             raise FeedError("Post-race review is incomplete")
         if manifest["scheduled_at"] is None:

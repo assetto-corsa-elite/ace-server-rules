@@ -1,5 +1,6 @@
 # CM stewarding workflow for VSC integration
 
+**Current scheduling and approval authority:** read [SCHEDULE.md](SCHEDULE.md). Its owner-confirmed timings and explicit validation/round-closure gates supersede older scheduling or timeout wording.
 This is the functional integration contract. CM owns the actual UI, Discord handlers, database and ACSM adapter implementation.
 
 ## Weekly deadlines and results release
@@ -134,7 +135,7 @@ Include round/date, ready timestamp, review revision, ACSM verification status, 
 
 Use the actual stored draft/preview link for internal checking where CM supports it. Before publication the public Results jump link does not yet exist, so do not fabricate it. The results announcement obtains its jump link only after the full Results sequence is delivered.
 
-Persist the notification message ID with the ready revision. Update it after an amendment and mark a stale sequence blocked while it is regenerated. An ambiguous notification send is reconciled through the normal delivery ledger. The notification gives the organizer a current verification summary; it starts the owner-only publication validation window defined in OWNER_DECISIONS.md. Automatic validation occurs after one hour only if the owner has not responded.
+Persist the notification message ID with the ready revision. Update it after an amendment and mark a stale sequence blocked while it is regenerated. An ambiguous notification send is reconciled through the normal delivery ledger. The notification gives the organizer a current verification summary. Only explicit owner closure of the round review authorizes final publication; it starts no silence timeout.
 
 ## Deadline monitoring and acceptance tests
 
@@ -144,6 +145,6 @@ Test role removal between form steps, two simultaneous stewards, entrants update
 
 ## Authoritative owner decisions
 
-[OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and the one-hour owner-response timeout. Apply those decisions before implementing this workflow.
+[OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and explicit owner round closure. Apply those decisions before implementing this workflow.
 
 The final offense label is intentionally humorous and remains a selectable supplied classification. It creates no automatic sanction and makes no claim about an actual incident. In menus, @Vern7 is a plain-text label. Any actual public driver mention must use the stable CM identity binding, without bold wrapping; never guess a Discord ID from this label. Preserve original labels on historical decisions when the current offense list changes.

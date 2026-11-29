@@ -1,5 +1,6 @@
 # Championship Manager feed
 
+**Current scheduling and approval authority:** read [SCHEDULE.md](SCHEDULE.md). Its owner-confirmed timings and explicit validation/round-closure gates supersede older scheduling or timeout wording.
 **Required for VSC/CM implementation:** read [VSC_INTEGRATION.md](VSC_INTEGRATION.md) first and follow its required reading order. Build native CM actions and Discord actions on the same backend. Preserve the producer/integrator boundary.
 
 Read README.md, PRODUCTION.md CONSUMER.md and ANNOUNCEMENTS.md before preparing or updating a sequence.
@@ -29,7 +30,7 @@ Apply [STEWARDING.md](STEWARDING.md): add a text-only review after Race Results,
 
 ## Authoritative owner decisions
 
-[OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and the one-hour owner-response timeout. Apply those decisions before implementing this workflow.
+[OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and explicit owner round closure. Apply those decisions before implementing this workflow.
 
 ## Mandatory editorial and visual acceptance
 
@@ -56,3 +57,6 @@ Read [POSTER_ENGINE.md](POSTER_ENGINE.md) before generating or changing posters.
 ## Owner clarification: production versus delivery
 
 ChatGPT/Codex writes the posts and produces the posters. VSC implements CM’s import, preview, scheduling, Discord delivery and stewarding; it does not author, rewrite or regenerate the publication content. `tools/posters.py` is a tool for ChatGPT’s production workflow. CM’s shared text renderer only binds identities/emojis and serializes the supplied copy. Missing/stale content returns to the producer; missing publication times must be requested from the owner. This clarification overrides any earlier wording implying VSC/CM should become a content generator.
+
+
+Before making full briefing or race-day announcement content ready, follow OWNER_DECISIONS.md’s explicit owner-approval gate. Present text and posters here, apply additions in place and obtain confirmation of the exact version. No silence/timeout approval; source-side schema/reference validation now checks the version-bound owner_approval receipt.

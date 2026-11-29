@@ -1,5 +1,6 @@
 # Owner decisions - authoritative workflow and rights
 
+**Current scheduling and approval authority:** read [SCHEDULE.md](SCHEDULE.md). Its owner-confirmed timings and explicit validation/round-closure gates supersede older scheduling or timeout wording.
 These decisions supersede conflicting earlier recommendations in this directory.
 
 ## Identity and permissions
@@ -58,24 +59,15 @@ At the first maximum, surface the required round-ban decision. At the second max
 
 Practice remains allowed before the round-ban window. Servers and Discord bans remain manual.
 
-## Owner finalization and publication window
+## Owner closure triggers final publication
 
-The owner alone finalizes the round's complete decision set, including explicit zero penalties. A role-held Apply approves its individual decision bundle, but does not finalize the round. Verified ACSM numeric updates and refreshed publication assets remain required.
+The owner alone closes the current round's Stewarding Review in the CM Stewarding feature, including an explicit zero-penalty closure when applicable. Use an owner-only **Close Stewarding Review** action bound to championship, round and current review revision. It confirms that the owner has finished deciding the round and authorizes its final-results sequence. Merely applying an individual sanction, viewing a panel, reaching Sunday evening or receiving no response does not close the round.
 
-When the verified package becomes available, send the existing owner-tagged ready notification with its complete current sanction summary. Start a **one-hour publication validation window** from the acknowledged notification send time for that exact ready revision. If delivery is uncertain, reconcile it before starting the timer. The ready alert must offer owner-only **Approve now** and **Hold / request changes** actions, without changing the simple steward panel.
+This supersedes the former one-hour no-response publication window. Disable/cancel those timers; **no automatic validation or closure by silence**. Sunday 23:00 remains an operational finalization target, never authorization. There is no separate fixed final-publication hour and no additional one-hour wait after valid closure.
 
-- Owner clicks Approve now: approve that ready revision immediately.
-- Owner clicks Hold / request changes: pause automatic validation.
-- Owner replies to that ready notification: count it as an owner response and pause automatic validation pending an explicit owner decision. Unrelated messages elsewhere do not affect the window.
-- No owner response within one hour: automatically validate that exact ready revision and let CM publish its ordered Results sequence, then its dependent announcement.
+Persist the actor, closed review revision, championship/round, closure timestamp and verified result fingerprint. Serialize closure, amendments and publication under the same round lock. A changed decision/result revision invalidates the old closure and stale content; require owner closure of the new review revision. Repeated clicks/restarts must not duplicate release or penalties. Reconcile pending numeric operations before release; use official refreshed classifications and matching ChatGPT-produced assets. Closure does not bypass unavailable/stale content: show Awaiting content producer or the actual verification blocker, then continue when the matching package arrives without fabricating a new review decision.
 
-The owner has explicitly authorized this timeout behavior. Store an audit event identifying the mode as **automatic after one hour without owner response**, distinct from explicit owner approval.
-
-A changed review or result revision invalidates the previous ready state, approval and timer. Regenerate and verify the package, send/update the corresponding ready notification with a fresh tracked send/acknowledgement for the new revision, then start a new one-hour window. Persist response timestamps, state and deadline so restart does not shorten or reset the existing window.
-
-Resolve an approval/hold versus timeout race transactionally under the same publication lock. An owner response recorded at or before the deadline wins over automatic validation. Immediately before the first send, recheck the review/result revision, owner response state and any cancellation/reconciliation blockers.
-
-Sunday 23:00 CET is the deadline for decisions, application and **package availability**. A package becoming available at 22:50 can automatically validate at 23:50 when the owner has not responded. Keep that separate from the availability deadline.
+After closure and verified final-content readiness, deliver Qualifying Report → Race Results → Stewarding Review → Race Insights → Driver/Team Standings → Next-Round Forecast. Send the three-message Results Announcement only after complete final-sequence delivery. Keep the owner notification informational with the current sanctions and blockers; it starts no countdown.
 
 ## CM destination fields
 
@@ -89,6 +81,6 @@ Verify authorization on each button, select menu, modal submit and final Apply, 
 
 Check cancellation during pending ACSM application, repeated Apply, concurrent steward decisions and restart after a partially verified reversal. Keep accepted events and audit history intact.
 
-Check Approve now, Hold, a linked owner reply, no response for 3,600 seconds, restart during the window, changed ready revision, uncertain notification delivery, and a response racing the deadline. A failed or stale package cannot be released by timeout.
+Check owner-only round closure, zero-penalty closure, no-release without closure, changed review revisions, pending numeric verification, missing/stale content, repeated closure clicks and restart. Silence and clock time never authorize release.
 
 The repository supplies this contract and the reference feed checks. VSC must implement the real Discord handlers, persistent timer, permissions, cancellation transaction and ACSM adapter in the existing CM application.

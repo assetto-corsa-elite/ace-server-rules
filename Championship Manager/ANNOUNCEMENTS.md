@@ -1,5 +1,6 @@
 # Announcements and Results routing
 
+**Current scheduling and approval authority:** read [SCHEDULE.md](SCHEDULE.md). Its owner-confirmed timings and explicit validation/round-closure gates supersede older scheduling or timeout wording.
 ## Channels configured in CM
 
 The CM UI must expose two persistent input fields, **Results channel ID** and **Announcements channel ID**, scoped to the Discord guild. Validate each ID, the target guild and the bot's send/attachment/mention permissions. Store the IDs in CM's local configuration. Repository messages refer to logical keys `results` and `announcements`.
@@ -57,7 +58,7 @@ Apply [STEWARDING.md](STEWARDING.md): add a text-only review after Race Results,
 
 ## Authoritative owner decisions
 
-[OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and the one-hour owner-response timeout. Apply those decisions before implementing this workflow.
+[OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and explicit owner round closure. Apply those decisions before implementing this workflow.
 
 ## Saturday Temporary Results
 

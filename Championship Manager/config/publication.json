@@ -4,11 +4,13 @@
   "cadences": {
     "pre_race": {
       "weekday": "FRIDAY",
-      "local_time": "19:00",
+      "local_time": "19:30",
       "categories": [
         "practice_highlights",
         "forecast"
-      ]
+      ],
+      "timezone": "CET",
+      "requires_owner_approved_briefing": true
     },
     "post_race": {
       "weekday": "SUNDAY",
@@ -20,9 +22,10 @@
         "standings",
         "next_round_forecast"
       ],
-      "trigger": "verified_final_stewarding_ready",
+      "trigger": "owner_closed_round_stewarding_review",
       "finalization_deadline": "23:00",
-      "timezone": "CET"
+      "timezone": "CET",
+      "requires_verified_final_content": true
     },
     "pre_race_briefing": {
       "weekday": null,
@@ -41,7 +44,8 @@
       "timezone": "CET",
       "categories": [
         "pre_race_announcement"
-      ]
+      ],
+      "requires_owner_approved_briefing": true
     },
     "results_announcement": {
       "trigger": "after_complete_results_sequence",
@@ -71,7 +75,7 @@
       "final_results_notice": "Final results will be posted Sunday evening."
     }
   },
-  "schedule_rule": "Friday production/publication follows its explicit timestamp. Post-race availability requires owner-finalized review, verified application and refreshed assets by Sunday 23:00 CET. Publication then requires owner approval or expiry of the acknowledged ready revision notification window (3,600 seconds without owner response). Results announcements wait for complete Results delivery. scheduled_at is only the earliest permitted release and does not bypass these gates. Temporary results are a separate Saturday 19:30 CET stage, using completed qualifying/race snapshots and no championship points; they do not wait for the final review gate. Full Results briefing follows completion of the same-round Practice Insights sequence (pre_race phase), with no additional clock time or delay. The producer records its actual prerequisite ID in requires_sequences; scheduled_at is only the earliest release from the prerequisite schedule, never a bypass of completion.",
+  "schedule_rule": "Fixed CET (UTC+01:00). Friday 19:30 is the briefing/pregame-pack review reminder and earliest Practice Insights release, never automatic approval. Explicit owner approval of the presented pack unlocks Practice Insights, then Forecast, then full Briefing (same-round pre_race dependency). The day-of-race 09:00 short announcement uses the approved briefing and remains blocked without its approval. Saturday 19:30 temporary results remain separate and provisional. Final Results launch only after the owner explicitly closes this round review through CM Stewarding, all sanctions are verified and current producer-authored final content is ready. No fixed final-publication hour or silence timeout; Sunday 23:00 remains a planning deadline only. Results announcements follow completed final delivery.",
   "category_order": [
     "practice_highlights",
     "forecast",
@@ -138,8 +142,33 @@
   },
   "publication_approval": {
     "actor": "owner_user_id",
-    "timeout_seconds": 3600,
-    "mode": "owner_approval_or_no_response_timeout",
-    "manual_publication_control": "owner_only"
+    "mode": "explicit_round_stewarding_closure",
+    "timeout_seconds": 0,
+    "auto_validate_without_owner": false,
+    "manual_publication_control": "owner_only",
+    "revision_change_invalidates_closure": true
+  },
+  "explicit_owner_approval": {
+    "phases": [
+      "pre_race",
+      "pre_race_briefing",
+      "race_day_announcement"
+    ],
+    "mode": "explicit_owner_confirmation",
+    "approval_scope": "reviewed pre-race pack and its approved brief announcement",
+    "until_approved_status": "draft",
+    "auto_approve_after_timeout": false,
+    "invalidate_on_content_revision": true,
+    "receipt_field": "owner_approval",
+    "reminders": [
+      {
+        "phase": "pre_race_briefing",
+        "weekday": "FRIDAY",
+        "local_time": "19:30",
+        "timezone": "CET",
+        "destination": "this ChatGPT conversation"
+      }
+    ],
+    "separate_race_day_reminder": false
   }
 }

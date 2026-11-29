@@ -358,7 +358,7 @@ class StewardWorkflowConfigurationTests(unittest.TestCase):
     def test_results_are_review_triggered(self):
         config = feed.read_json(ROOT / 'config/publication.json')
         cadence = config['cadences']['post_race']
-        self.assertEqual(cadence['trigger'], 'verified_final_stewarding_ready')
+        self.assertEqual(cadence['trigger'], 'owner_closed_round_stewarding_review')
         self.assertNotIn('local_time', cadence)
         self.assertEqual(cadence['finalization_deadline'], '23:00')
 

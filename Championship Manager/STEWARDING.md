@@ -1,5 +1,6 @@
 # Stewarding Review and final-results release
 
+**Current scheduling and approval authority:** read [SCHEDULE.md](SCHEDULE.md). Its owner-confirmed timings and explicit validation/round-closure gates supersede older scheduling or timeout wording.
 ## Review post
 
 Add a text-only **Stewarding Review** post in Results, after Race Results and before Race Insights. Use the usual checked marker, short sentences, blank lines and readable player lists. It has zero posters and direct presentation. It contributes no images to the results-announcement carousel.
@@ -100,4 +101,4 @@ Corrections append superseding events. Keep prior decisions and receipts. The pu
 
 ## Authoritative owner decisions
 
-[OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and the one-hour owner-response timeout. Apply those decisions before implementing this workflow.
+[OWNER_DECISIONS.md](OWNER_DECISIONS.md) supersedes earlier recommendations on review finalization, publication control, cancellation, MEE6 report scope, manual bans and explicit owner round closure. Apply those decisions before implementing this workflow.

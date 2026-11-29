@@ -1,5 +1,6 @@
 # Saturday temporary results — producer and CM contract
 
+**Current scheduling and approval authority:** read [SCHEDULE.md](SCHEDULE.md). Its owner-confirmed timings and explicit validation/round-closure gates supersede older scheduling or timeout wording.
 This stage is authorized by the owner. It adds a single **TEMPORARY RESULTS** post with one direct PNG every **Saturday at 19:30 CET (UTC+01:00)**, before race review and final results. This repository provides the source package, cadence and reference validation. The actual collection/delivery worker must be implemented in CM; committing this contract does not activate that worker.
 
 ## Content and presentation
@@ -36,7 +37,7 @@ Use the actual event's team membership. Preserve official result ordering across
 
 ## Separate temporary delivery from final review
 
-`race_review_complete=false` is required on this phase. It has no final-review reference and no dependency on a final-results sequence. The normal automatic-publishing setting, actual channel/identity/emoji bindings, permissions, verified source availability and integrity checks still apply. The owner's authorization covers this recurring temporary stage; do not impose the final review's owner-ready notification/one-hour window on it.
+`race_review_complete=false` is required on this phase. It has no final-review reference and no dependency on a final-results sequence. The normal automatic-publishing setting, actual channel/identity/emoji bindings, permissions, verified source availability and integrity checks still apply. The owner's authorization covers this recurring temporary stage; do not impose the final-review closure gate on it.
 
 The existing final-results gate remains fully applicable to `post_race` and `results_announcement`: owner-finalized review, verified numeric application, refreshed source/content and the existing publication approval mechanism. Temporary publication applies no sanctions and changes no championship points. Sunday evening is the public final-results window, not permission to release an unfinished review; surface a blocker to the owner if that window cannot be met.
 

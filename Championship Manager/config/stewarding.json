@@ -13,7 +13,7 @@
     "minute": 0,
     "utc_offset": "+01:00"
   },
-  "release_trigger": "verified_final_stewarding_ready",
+  "release_trigger": "owner_closed_round_stewarding_review",
   "authorized_role_keys": [
     "league-stewards",
     "super-admins"
@@ -119,7 +119,7 @@
     "mention_everyone": false,
     "include_all_current_penalties": true
   },
-  "round_completion": "Explicit owner finalization of supplied decisions, including zero penalties; verified numeric updates. MEE6 report management is outside scope.",
+  "round_completion": "Owner-only explicit closure in the CM Stewarding feature for the current round, including zero penalties. Closure triggers release only once verified numeric updates and current producer content are available. Never auto-close on silence or clock time.",
   "report_workflow": "MEE6 / outside CM integration",
   "review_finalizer": "owner_user_id",
   "decision_responsibility": "actor using sanction UI",
@@ -142,11 +142,14 @@
   },
   "publication_validation": {
     "owner": "organizer_user_id_from_CM_UI",
-    "timeout_seconds": 3600,
-    "auto_validate_only_without_owner_response": true,
-    "timer_start": "ready_notification_acknowledged_for_revision",
-    "owner_reply_or_hold_pauses_timer": true,
-    "revision_change_requires_new_window": true
+    "mode": "explicit_round_stewarding_closure",
+    "timeout_seconds": 0,
+    "auto_validate_only_without_owner_response": false,
+    "closure_action": "Close Stewarding Review",
+    "scope": "current championship, round and verified review revision",
+    "revision_change_requires_new_closure": true,
+    "requires_verified_numeric_application": true,
+    "requires_matching_producer_content": true
   },
   "permanent_buttons": [
     "Apply a penalty",

@@ -1,5 +1,6 @@
 # VSC implementation handoff: Post Results in Championship Manager
 
+**Current scheduling and approval authority:** read [SCHEDULE.md](SCHEDULE.md). Its owner-confirmed timings and explicit validation/round-closure gates supersede older scheduling or timeout wording.
 **Required reading before implementing or changing CM's league publishing integration.** This document is the implementation entry point. All user-facing CM labels and Discord copy must be in English.
 
 ## Read first
@@ -126,7 +127,7 @@ Do not rewrite posts, summarize them, substitute invented pictures or change the
 
 Owner controls: Approve now, Hold / request changes, Resume, Publish now, Retry failed delivery and Replay archived sequence. Only enable actions valid for the current state. Publish now changes timing only; it cannot bypass review, numeric verification, content freshness, dependency, permission or approval gates. Replay is explicit, shows a destination/notification preview and creates a deliberate new delivery identity. Ordinary retries keep the original identity.
 
-Display the existing practice, forecast, full briefing, race-day announcement and post-race stages. Preserve Friday 19:00 CET, race-day 09:00 CET and Sunday 23:00 CET package-availability requirements. The full briefing follows completed same-round Practice Insights delivery immediately, with no independent clock time. Consume its actual requires_sequences prerequisite; scheduled_at remains only the earliest release timestamp. Use the manifest offset as authority; do not silently reinterpret CET as summer time. Discord copy uses Unix timestamps.
+Display the existing practice, forecast, full briefing, race-day announcement and post-race stages. Use Friday 19:30 CET as the review reminder/earliest pre-race release, race-day 09:00 CET for the approved short announcement, and owner CM round closure for final-results release. Sunday 23:00 CET is only the planning deadline. The full briefing follows completed same-round Practice Insights delivery immediately, with no independent clock time. Consume its actual requires_sequences prerequisite; scheduled_at remains only the earliest release timestamp. Use the manifest offset as authority; do not silently reinterpret CET as summer time. Discord copy uses Unix timestamps.
 
 ## Native CM sanction workflow
 
@@ -179,13 +180,11 @@ Do not mix public publication assets with private stewarding reasons/evidence. N
 
 A shared Discord panel must keep drafts bound to their initiating actor. Bind native drafts to their local CM session and championship/round. In Discord, losing a role invalidates later mutations even if the form was already open. Viewing a button is never authorization. No voting or self-case restriction is added.
 
-## Ready notification and one-hour window
+## Owner closure and final-results release
 
-After owner finalization, verified numeric application and matching regenerated content, send the owner-tagged ROUND RESULTS READY notification with all current sanctions and effects. Its acknowledged send starts the exact revision's 3,600-second window. The UI shows the same notification ID, revision, countdown and current penalty summary.
+Implement the current SCHEDULE.md and OWNER_DECISIONS.md rule: owner-only **Close Stewarding Review** in CM for the selected championship, round and current review revision. Closure is the final-publication authorization, including zero penalties. Reuse the same backend for a Discord equivalent if present. Applying a sanction or reaching Sunday evening does not close the round. Remove the older 3,600-second auto-validation path and any pending timer for this workflow.
 
-Approve now or Hold / request changes works directly in CM and updates the same backend state as the Discord buttons. A linked owner reply in Discord pauses the timer. No owner response in either interface within the hour authorizes automatic validation. Mere viewing the native screen is not a response. Settings must not replace the user's authorized 3,600-second rule with a different silent timeout.
-
-Persist the timer across restarts. A changed review/content revision invalidates old approval and requires a new verified ready alert/window. Owner response recorded at or before the deadline wins transactionally. Missing alerts or ambiguous alert delivery cannot start a guessed timer. Sunday 23:00 is the availability deadline, not permission to skip verification or shorten the hour.
+After closure, verified numeric application and matching ChatGPT-authored content, start the ordered final sequences without another hour wait. If verification/content is missing, preserve the closure for that review revision and show its actual blocker. A changed review/result revision invalidates closure and content; require renewed explicit closure for that revision. Persist closure and publish state, avoid duplicates on restart, and enforce owner authorization server-side. Ready notifications are informational; they never start silent auto-publication.
 
 ## Delivery requirements
 
