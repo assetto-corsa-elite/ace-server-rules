@@ -16,6 +16,12 @@ When working in a separate CM application repository, add this source URL and re
 
 Canonical source: https://github.com/assetto-corsa-elite/ace-server-rules/tree/main/Championship%20Manager
 
+## Authoring ownership — owner clarification
+
+ChatGPT/Codex is the editorial producer: it analyses the source data, writes every post, designs/renders every poster and commits the finished publication packages. VSC implements the existing CM application's import, preview, scheduling, Discord delivery and stewarding functions. **Do not build or invoke a writing/poster-generation service in CM, and do not assign editorial production to VSC.** The repository tools used to produce images belong to ChatGPT's production workflow. The text renderer used by CM only resolves native identity/emoji bindings and serializes the supplied copy; it does not write or rewrite it.
+
+CM may collect/export verified session and sanction data for the producer using the documented integration seam. If authored assets are missing or stale, show `Awaiting content producer`; preserve publication gates. Do not substitute locally generated text or posters. Ask the owner for any missing publication time; never infer the full briefing's time from the separate 09:00 announcement.
+
 ## Responsibilities and boundaries
 
 | Party/system | Owns | Must not assume |
@@ -217,7 +223,7 @@ Follow DISCORD_RENDERING.md for every CM create/edit path, including all result 
 
 ## Shared poster engine — mandatory
 
-Read [POSTER_ENGINE.md](POSTER_ENGINE.md) before generating or changing posters. Use `tools/posters.py` with `config/posters.json` for every production mode. Apply the approved Temporary Results design across stages: real skins, data-bearing graphical compositions, restrained exact tables and different original track views between sequences. Retain the round's view-usage state and source registry. Follow the role/data contracts and inspect every final PNG; a generated sidecar starts pending and is not an automatic visual approval. Preserve full-field reports, poster counts, post nomenclature and publication gates. The historical Portimao example is reproducible but is not an automatic delivery package. Actual CM worker integration remains in the CM application.
+Read [POSTER_ENGINE.md](POSTER_ENGINE.md) to understand the producer’s supplied posters and acceptance requirements. ChatGPT uses `tools/posters.py` with `config/posters.json` in its production workflow. VSC/CM imports the resulting assets; it must not take over poster generation. Apply the approved Temporary Results design across stages: real skins, data-bearing graphical compositions, restrained exact tables and different original track views between sequences. Retain the round's view-usage state and source registry. Follow the role/data contracts and inspect every final PNG; a generated sidecar starts pending and is not an automatic visual approval. Preserve full-field reports, poster counts, post nomenclature and publication gates. The historical Portimao example is reproducible but is not an automatic delivery package. Actual CM worker integration remains in the CM application.
 
 
 ## Current integration completion checklist
@@ -225,8 +231,8 @@ Read [POSTER_ENGINE.md](POSTER_ENGINE.md) before generating or changing posters.
 Implement these changes in the actual CM application, reusing its existing architecture. First inspect what is already implemented and complete only missing or incorrect paths; feed documentation does not establish runtime completion.
 
 1. Import the latest main snapshot at one resolved commit; read this handoff and its required source documents, including DISCORD_RENDERING.md, TEMPORARY_RESULTS.md, POSTER_ENGINE.md and PENALTY_SYSTEM.md.
-2. Route all text create/edit, manual and TEST paths through the shared renderer/final boundary. Verify the native d_ marker, animated alert emoji where used, driver bindings and stage-specific everyone policy in an actual published TEST message, including after editing it. Repair known affected messages by ledger ID with mentions suppressed.
-3. Use the shared poster producer and all applicable role profiles. Require genuine skins/track sources, rotating track views, proportional data graphics and visual acceptance. Preserve complete reports and required image counts.
+2. Route the serialization of supplied text in create/edit, manual and TEST paths through the shared renderer/final boundary. This is Discord markup/binding handling, not editorial writing. Verify the native d_ marker, animated alert emoji where used, driver bindings and stage-specific everyone policy in an actual published TEST message, including after editing it. Repair known affected messages by ledger ID with mentions suppressed.
+3. Import and display ChatGPT-produced PNGs without rebuilding them. Preserve their direct/carousel presentation, complete reports and required image counts. The producer owns role profiles, actual skins/track sources, view rotation, graphics and visual acceptance.
 4. Implement the Saturday 19:30 fixed-CET temporary phase: collect completed qualifying/race results for the selected round; one post plus one direct temporary poster; complete driver/team finishes without points; next Sunday 15:00 CET Unix-relative report deadline, usual report link and Sunday-evening final notice. Preserve the separate final-review gates.
 5. Reconcile the native and Discord stewarding interfaces, penalty application/cancellation, cumulative outstanding history and ACSM readback with the existing workflow. Use the approved public wording without inventing automatic judgments or enforcement receipts.
 6. Run the reference checks and actual CM integration tests. Exercise scheduler/restart/delivery-ledger recovery without duplicate publication or penalty application. Use the configured TEST destination for authorized integration delivery, not production channels.

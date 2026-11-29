@@ -94,3 +94,8 @@ Apply [STEWARDING.md](STEWARDING.md): add a text-only review after Race Results,
 ## Poster production
 
 Use [POSTER_ENGINE.md](POSTER_ENGINE.md) and `tools/posters.py` for the shared Temporary Results visual system. It provides 18 stage profiles, verified source assets, real-track view rotation, proportional charts and private visual-review sidecars. Pillow is required only for this producer and its tests. A reproducible historical five-poster Portimao bundle is in `examples/portimao-poster-design/bundle.json`; it is not in the publication catalog.
+
+
+## Owner clarification: production versus delivery
+
+ChatGPT/Codex writes the posts and produces the posters. VSC implements CM’s import, preview, scheduling, Discord delivery and stewarding; it does not author, rewrite or regenerate the publication content. `tools/posters.py` is a tool for ChatGPT’s production workflow. CM’s shared text renderer only binds identities/emojis and serializes the supplied copy. Missing/stale content returns to the producer; missing publication times must be requested from the owner. This clarification overrides any earlier wording implying VSC/CM should become a content generator.
