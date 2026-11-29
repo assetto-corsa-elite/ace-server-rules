@@ -29,7 +29,11 @@
       "local_time": null,
       "categories": [
         "pre_race_briefing"
-      ]
+      ],
+      "trigger": "after_complete_practice_insights_sequence",
+      "requires_phase": "pre_race",
+      "dependency_scope": "same_league_and_round",
+      "delay_seconds": 0
     },
     "race_day_announcement": {
       "weekday": "RACE_DAY",
@@ -67,7 +71,7 @@
       "final_results_notice": "Final results will be posted Sunday evening."
     }
   },
-  "schedule_rule": "Friday production/publication follows its explicit timestamp. Post-race availability requires owner-finalized review, verified application and refreshed assets by Sunday 23:00 CET. Publication then requires owner approval or expiry of the acknowledged ready revision notification window (3,600 seconds without owner response). Results announcements wait for complete Results delivery. scheduled_at is only the earliest permitted release and does not bypass these gates. Temporary results are a separate Saturday 19:30 CET stage, using completed qualifying/race snapshots and no championship points; they do not wait for the final review gate.",
+  "schedule_rule": "Friday production/publication follows its explicit timestamp. Post-race availability requires owner-finalized review, verified application and refreshed assets by Sunday 23:00 CET. Publication then requires owner approval or expiry of the acknowledged ready revision notification window (3,600 seconds without owner response). Results announcements wait for complete Results delivery. scheduled_at is only the earliest permitted release and does not bypass these gates. Temporary results are a separate Saturday 19:30 CET stage, using completed qualifying/race snapshots and no championship points; they do not wait for the final review gate. Full Results briefing follows completion of the same-round Practice Insights sequence (pre_race phase), with no additional clock time or delay. The producer records its actual prerequisite ID in requires_sequences; scheduled_at is only the earliest release from the prerequisite schedule, never a bypass of completion.",
   "category_order": [
     "practice_highlights",
     "forecast",

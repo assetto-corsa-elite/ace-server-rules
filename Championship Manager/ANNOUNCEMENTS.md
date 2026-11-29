@@ -8,7 +8,7 @@ All full publication sequences go to `results`, including practice highlights, f
 
 ## Race-day announcement
 
-Add a separate `race_day_announcement` sequence in `announcements`, scheduled on the actual race date at **09:00 CET (UTC+01:00)**. Encode its exact date and offset in `scheduled_at`; do not assume every race is Saturday. This adds a confirmed race-day cadence while leaving the full Results pre-race briefing's time independently configured.
+Add a separate `race_day_announcement` sequence in `announcements`, scheduled on the actual race date at **09:00 CET (UTC+01:00)**. Encode its exact date and offset in `scheduled_at`; do not assume every race is Saturday. The full Results pre-race briefing follows completed same-round Practice Insights delivery immediately; it is independent of this 09:00 announcement and has no separate clock time.
 
 Its single message starts with `@everyone`, then gives the important briefing settings, localizable schedule, pit window, relevant rules and a compact forecast. Attach the two related briefing posters in order: Race Essentials, then driver/team standings. Keep checked-section tokens and the same native driver mappings as other posts.
 

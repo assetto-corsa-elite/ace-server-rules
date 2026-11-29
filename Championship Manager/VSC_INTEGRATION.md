@@ -20,7 +20,7 @@ Canonical source: https://github.com/assetto-corsa-elite/ace-server-rules/tree/m
 
 ChatGPT/Codex is the editorial producer: it analyses the source data, writes every post, designs/renders every poster and commits the finished publication packages. VSC implements the existing CM application's import, preview, scheduling, Discord delivery and stewarding functions. **Do not build or invoke a writing/poster-generation service in CM, and do not assign editorial production to VSC.** The repository tools used to produce images belong to ChatGPT's production workflow. The text renderer used by CM only resolves native identity/emoji bindings and serializes the supplied copy; it does not write or rewrite it.
 
-CM may collect/export verified session and sanction data for the producer using the documented integration seam. If authored assets are missing or stale, show `Awaiting content producer`; preserve publication gates. Do not substitute locally generated text or posters. Ask the owner for any missing publication time; never infer the full briefing's time from the separate 09:00 announcement.
+CM may collect/export verified session and sanction data for the producer using the documented integration seam. If authored assets are missing or stale, show `Awaiting content producer`; preserve publication gates. Do not substitute locally generated text or posters. Ask the owner for any genuinely missing publication time. The full Results briefing has an owner-confirmed dependency instead: immediately after the same-round Practice Insights sequence completes delivery, not the separate 09:00 announcement.
 
 ## Responsibilities and boundaries
 
@@ -126,7 +126,7 @@ Do not rewrite posts, summarize them, substitute invented pictures or change the
 
 Owner controls: Approve now, Hold / request changes, Resume, Publish now, Retry failed delivery and Replay archived sequence. Only enable actions valid for the current state. Publish now changes timing only; it cannot bypass review, numeric verification, content freshness, dependency, permission or approval gates. Replay is explicit, shows a destination/notification preview and creates a deliberate new delivery identity. Ordinary retries keep the original identity.
 
-Display the existing practice, forecast, full briefing, race-day announcement and post-race stages. Preserve Friday 19:00 CET, race-day 09:00 CET and Sunday 23:00 CET package-availability requirements. An unset full-briefing time is visible and requires an explicit time before its live release. Use the manifest offset as authority; do not silently reinterpret CET as summer time. Discord copy uses Unix timestamps.
+Display the existing practice, forecast, full briefing, race-day announcement and post-race stages. Preserve Friday 19:00 CET, race-day 09:00 CET and Sunday 23:00 CET package-availability requirements. The full briefing follows completed same-round Practice Insights delivery immediately, with no independent clock time. Consume its actual requires_sequences prerequisite; scheduled_at remains only the earliest release timestamp. Use the manifest offset as authority; do not silently reinterpret CET as summer time. Discord copy uses Unix timestamps.
 
 ## Native CM sanction workflow
 
@@ -237,3 +237,8 @@ Implement these changes in the actual CM application, reusing its existing archi
 5. Reconcile the native and Discord stewarding interfaces, penalty application/cancellation, cumulative outstanding history and ACSM readback with the existing workflow. Use the approved public wording without inventing automatic judgments or enforcement receipts.
 6. Run the reference checks and actual CM integration tests. Exercise scheduler/restart/delivery-ledger recovery without duplicate publication or penalty application. Use the configured TEST destination for authorized integration delivery, not production channels.
 7. Report implemented files, tests, observed published create/edit evidence, deployment status and any concrete remaining blocker. Claim active automation only after its worker, schedule, bindings and delivery checks are verified. Follow the CM application's existing deployment authorization and owner publication gates.
+
+
+## Confirmed full briefing dependency
+
+Owner timing: “briefing est après sequence practice insights.” In this feed, use the same league/round's actual `pre_race` sequence as the prerequisite. ChatGPT records its real sequence ID in the briefing manifest's existing `requires_sequences`; do not fabricate an ID or cross a round/league. Keep the schema-required timezone-aware `scheduled_at` as an earliest release aligned to that prerequisite, with no added delay. CM releases the briefing only after all prerequisite messages/attachments are durably recorded complete. Partial, failed or missing delivery blocks it and must resume through the ledger. The separate race-day announcement remains 09:00 CET. Existing archived/draft fixtures are not rescheduled by this cadence clarification.

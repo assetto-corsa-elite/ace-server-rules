@@ -41,7 +41,7 @@ For ordinary posts, send `allowed_mentions` with `parse: []`, an explicit `users
 
 Use ISO-8601 offsets as the scheduling authority. The production cadence is Friday 19:00 CET and verified-final-stewarding release by Sunday 23:00 CET for League 04 winter rounds. Dates/times in Discord text use Unix timestamps with `t` or `F`. PNG schedules must state their timezone.
 
-A post-race sequence requires `race_review_complete=true` when made ready. This records the organizer's review completion. Pre-race briefing cadence remains unset; its producer must supply an explicit publication time when preparing a live sequence.
+A post-race sequence requires `race_review_complete=true` when made ready. This records the organizer's review completion. The full Results briefing follows the same-round Practice Insights sequence immediately. The producer sets requires_sequences to that actual pre_race sequence ID and uses its earliest release time for scheduled_at. CM waits for verified completed delivery, not a planned timestamp or source-ready flag. Do not introduce another briefing clock time.
 
 Within a sequence, send ascending contiguous `order` values. Optional `requires_sequences` names complete prerequisites. Process same-destination due sequences by publication time and sequence ID. At equal times, producer IDs must be chosen consistently with the intended sequence order, or encode that relation using `requires_sequences`. Dependencies are satisfied by CM's completed delivery records, not merely by their presence in GitHub.
 

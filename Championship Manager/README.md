@@ -27,11 +27,11 @@ Read `catalog.json` at a resolved commit SHA. Fetch every manifest, text and att
 ## Publication sequence
 
 1. Practice Highlights and Forecast, Friday at 19:00 CET.
-2. Pre-Race Briefing, at the explicit time set for that round.
+2. Pre-Race Briefing, immediately after the same-round Practice Insights sequence has finished delivery.
 3. Temporary Results, Saturday at 19:30 CET: one post and one direct PNG, no points, pending review, with Sunday 15:00 CET report countdown and Sunday-evening final notice. See [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md).
 4. Qualifying Report, Race Results, Stewarding Review, Race Insights, Driver/Team Standings and Next-Round Forecast, available after verified final stewarding by Sunday 23:00 CET; publication follows owner approval or the authorized one-hour no-response window.
 
-Each sequence carries an explicit timezone-aware `scheduled_at`. The Friday/Sunday settings guide production; they do not create missing content. Pre-race briefing time is still unset because ACE has not supplied a recurring time for it.
+Each sequence carries an explicit timezone-aware `scheduled_at`. The Friday/Sunday settings guide production; they do not create missing content. The full briefing has no independent clock time: it follows completed Practice Insights delivery through requires_sequences. Its scheduled_at is an earliest release timestamp, not a substitute for that dependency.
 
 ## Available content
 
