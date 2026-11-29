@@ -241,3 +241,49 @@ Implement these changes in the actual CM application, reusing its existing archi
 ## Confirmed full briefing dependency
 
 Owner timing: “briefing est après sequence practice insights.” In this feed, use the same league/round's actual `pre_race` sequence as the prerequisite. ChatGPT records its real sequence ID in the briefing manifest's existing `requires_sequences`; do not fabricate an ID or cross a round/league. Keep the schema-required timezone-aware `scheduled_at` as an earliest release aligned to that prerequisite, with no added delay. CM releases the briefing only after all prerequisite messages/attachments are durably recorded complete. Partial, failed or missing delivery blocks it and must resume through the ledger. The separate race-day announcement remains 09:00 CET. Existing archived/draft fixtures are not rescheduled by this cadence clarification.
+
+
+## Owner follow-up — 2026-11-29: grouped readiness and round review
+
+This section records the owner's latest requested implementation checks. It is a work order, not evidence that the running CM implements them. First report the existing implementation, tests, installed binary and concrete gaps; reuse completed work rather than rebuilding it.
+
+### Four owner-facing publication groups
+
+Present four major groups, while retaining existing manifest IDs, phases, per-message ordering and dependency contracts:
+
+| Group | Existing content covered | Timing authority |
+| --- | --- | --- |
+| Practice Highlights | Same-round pre_race Practice Insights/Highlights followed by Forecast | SCHEDULE.md: Friday 19:30 fixed CET earliest, explicit approved pre-race pack |
+| Pre-race Briefing | Full briefing plus its separately scheduled short race-day announcement | Full briefing after completed same-round pre_race; short announcement on actual race day 09:00 fixed CET |
+| Temporary Results | Temporary Results post and direct poster | Saturday 19:30 fixed CET; completed qualifying/race source verification; independent of final review |
+| Final Results | Qualifying Report through the three-message Results Announcement | Explicit current-round review closure, verified penalties/results and matching authored assets |
+
+Grouping must not cause the race-day announcement to send alongside the full briefing. Preserve all existing schedule offsets and dependencies.
+
+For every group, import every authored sequence, post and asset at one pinned source commit. Show content readiness separately from timing eligibility, owner authorization, dependencies and delivery status. Explain missing/stale assets or incomplete source data explicitly.
+
+When a newly authored group/revision is available and validated, send an owner-tagged Discord readiness notification in the configured alerts destination: group, championship, round/date, source revision, exact included sequences/posts, current blockers, earliest release and the actual CM preview link or stable ID. Never invent a preview URL. Include owner-only Publish/Approve and Hold controls (equivalent Yes/No). Holding must persist and must never publish through silence. Approval cannot bypass time, pre-race source approval, ACSM verification, closure or dependency gates.
+
+Reuse prior explicit approval of the same unchanged pre-race pack; do not impose a second redundant validation cycle for its briefing/short announcement. For Final Results, Close Race Review / Close Stewarding Review is itself the owner's final-publication Yes; do not add a second mandatory approval or timer after closure. Before closure, a ready notification may offer Review and Close for its exact round/revision; Hold preserves the block. After valid closure, the notification is informational and matching content may resume when remaining prerequisites are satisfied.
+
+Persist group/revision notification identity and message ID. Edit/reconcile the existing notification on amendments and retries; no repeated owner ping or duplicate alert for the same revision after restart. New content/review revisions invalidate affected approvals according to existing contracts.
+
+### Producer-to-CM availability signal
+
+After ChatGPT commits a complete validated authored package, CM must discover it reliably through the existing bounded refresh and manual Refresh now. Inspect whether a real supported private push/refresh mechanism already exists. Reuse it if present, acknowledge the imported commit and perform full validation before readiness. If no such mechanism exists, report this explicitly and use the existing polling fallback; do not invent an endpoint or claim GitHub commit is a delivered push. A signal only requests import; it never authorizes Discord publication or ACSM mutations.
+
+ChatGPT remains the author. CM imports finished text/posters and does not generate substitutes. Scheduled authoring requires a separately verified execution arrangement; a feed reader alone does not make ChatGPT run at future times. Verify any existing reminder/production arrangement before claiming timely autonomous authoring.
+
+### Permanent Stewarding panel and existing ENTRANTS source
+
+Verify the actual configured permanent panel and durable guild/channel/message binding, persistent handlers after restart, and controlled missing-panel repair. It must expose Apply a penalty, Cancel a penalty, and owner-only Close Race Review (equivalent backend action: Close Stewarding Review).
+
+Verify every current incident and sanction choice against PENALTY_SYSTEM.md, config/stewarding.json, OWNER_DECISIONS.md and STEWARDING_WORKFLOW.md. Check combined seconds/points/outstanding, threshold/reset and ban handling, required reasons, cancellation and verified ACSM read-back. Do not create real penalties to test.
+
+Use the existing CM ENTRANTS database and refresh pipeline as the sole authoritative entrant registry. Document actual database/adapter mappings, stable driver keys, aliases, Discord bindings and championship/round membership. Check current freshness and selection/search/pagination. Do not clone entrants into a parallel registry; retain historical identities without duplicating a driver on rename.
+
+Close Race Review must offer explicit championship/round selection and show the target round/date, all assigned sanctions, pending/failed/ambiguous numeric operations and content state before confirmation. Bind owner authorization and closure to that exact review revision under the existing round lock. Include a zero-penalty closure. Accepted closure may remain waiting for ACSM verification or matching content, but never release finals until every required numeric operation is reconciled and verified. Amendments invalidate affected closure/content. Concurrent clicks and restart must not duplicate effects or final release.
+
+### Required proof before completion
+
+Provide a matrix for each latest request: existing/completed, missing/incorrect, changed files, meaningful tests, installed build and observed runtime evidence. Verify schedule eligibility, all four readiness notifications/controls, actual source import acknowledgements, entrant updates, round selection/zero-penalty closure, failed ACSM operations, amendments, restart and duplicate prevention. Distinguish fixture tests, real read-only checks and actual TEST Discord delivery. Preserve the configured TEST isolation; do not publish production posts or apply fake production penalties for verification. Follow existing authorized build/install/restart instructions and verify local, web and executable versions agree. Investigate the previously reported approximately 153-second preview response rather than treating it as a passed usability check.
