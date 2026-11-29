@@ -18,6 +18,8 @@ Start with [VSC_INTEGRATION.md](VSC_INTEGRATION.md). It assigns responsibilities
 | Consumer integration contract | [CONSUMER.md](CONSUMER.md) |
 | Editorial and visual requirements | [PRODUCTION.md](PRODUCTION.md) |
 | Reference validator and renderer | [tools/feed.py](tools/feed.py) |
+| Shared poster engine and design contract | [POSTER_ENGINE.md](POSTER_ENGINE.md) |
+| Poster role profiles | `Championship Manager/config/posters.json` |
 
 Repository: `assetto-corsa-elite/ace-server-rules`, branch `main`.
 Read `catalog.json` at a resolved commit SHA. Fetch every manifest, text and attachment from that same SHA. Paths inside manifests are relative to this directory.
@@ -87,3 +89,8 @@ Apply [STEWARDING.md](STEWARDING.md): add a text-only review after Race Results,
 ## Complete manual TEST package
 
 [TEST/README.md](TEST/README.md) documents the complete Nordschleife test: 5 draft sequences, 13 messages and 17 unique PNG posters, including the authorized event Practice snapshot. Open [all texts and posters](TEST/PREVIEW.md). Use the dedicated TEST renderer and CM's configured TEST destination; automatic delivery remains disabled.
+
+
+## Poster production
+
+Use [POSTER_ENGINE.md](POSTER_ENGINE.md) and `tools/posters.py` for the shared Temporary Results visual system. It provides 18 stage profiles, verified source assets, real-track view rotation, proportional charts and private visual-review sidecars. Pillow is required only for this producer and its tests. A reproducible historical five-poster Portimao bundle is in `examples/portimao-poster-design/bundle.json`; it is not in the publication catalog.

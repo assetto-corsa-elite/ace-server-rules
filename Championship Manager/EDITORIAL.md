@@ -95,7 +95,7 @@ These are composition requirements, not an instruction to repeat one template in
 - Crop clean source imagery. Do not paste new headings over an old flattened poster whose embedded text remains visible. Preserve source credits.
 - Inspect at full resolution and at an actual mobile reading size. Check chart labels, contrast, text overlap, image crops, margins and completeness. Increase space or split a permitted report when needed; do not shrink everything until it becomes unreadable.
 
-Use the official ACE logo, white/blue/black palette and restrained red accents. Driver and team stories must remain identifiable; a team section on a forecast must explain a sporting stake, not merely display its name.
+Use the official ACE logo and the approved Temporary Results navy/cobalt/cyan/purple system, with light typography and amber provisional status. Driver and team stories must remain identifiable; a team section on a forecast must explain a sporting stake, not merely display its name.
 
 ## Apply owner corrections in place
 
@@ -140,3 +140,10 @@ A failed visual or nomenclature check requires rework before delivery. Passing h
 ## Temporary-results visual reference
 
 For the new Saturday 19:30 CET stage, preserve the owner-approved Portimao composition: actual podium liveries, proportionate finishing gaps, complete qualifying-to-race rank flow and paired team finishing-place marks. One direct poster, prominent TEMPORARY RESULTS and pending-review status, no championship points or standings. The report deadline and Sunday-evening final notice belong in the accompanying post per TEMPORARY_RESULTS.md; they do not require replacing the approved poster.
+
+
+## Shared Temporary Results design system
+
+The approved Temporary Results design is now the common reference across all poster stages. Apply [POSTER_ENGINE.md](POSTER_ENGINE.md), `tools/posters.py` and `config/posters.json`. Keep actual skins, meaningful proportional graphics and real circuit views. Treat exact lap-time/lap-count reports as the primary table exception; express complete standings/classifications graphically where readability permits, preserving every required entrant. Do not use the post's prose as the visual content.
+
+Rotate real circuit views between sequences. Reusing one aerial photo with another crop does not satisfy rotation. Retain a round-scoped view-usage record, source identities and credits. A missing verified skin/view blocks that design until an actual source or another evidence-based composition is available. The private acceptance record must cover source authenticity, view rotation, graph method/scale and full-size/mobile legibility.

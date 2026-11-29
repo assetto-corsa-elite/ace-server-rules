@@ -77,3 +77,8 @@ Follow [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md). This dedicated temporary pa
 ## One writing engine for every delivery mode
 
 Use the common renderer in tools/feed.py and follow [DISCORD_RENDERING.md](DISCORD_RENDERING.md). Manual publication must use `render-manual` with the actual emoji binding; deliver its literal UTF-8 content rather than retyping it or replacing the checked token with a shortcode. Native CM and TEST use the same serializer with their own mention policies. Preserve native underscores and bold headings. A valid editor preview is insufficient: live rendering claims require actual published-view evidence.
+
+
+## Shared poster engine — mandatory
+
+Read [POSTER_ENGINE.md](POSTER_ENGINE.md) before generating or changing posters. Use `tools/posters.py` with `config/posters.json` for every production mode. Apply the approved Temporary Results design across stages: real skins, data-bearing graphical compositions, restrained exact tables and different original track views between sequences. Retain the round's view-usage state and source registry. Follow the role/data contracts and inspect every final PNG; a generated sidecar starts pending and is not an automatic visual approval. Preserve full-field reports, poster counts, post nomenclature and publication gates. The historical Portimao example is reproducible but is not an automatic delivery package. Actual CM worker integration remains in the CM application.

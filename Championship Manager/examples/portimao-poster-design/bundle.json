@@ -1,0 +1,797 @@
+{
+  "version": 1,
+  "description": "Historical Portimao pre-race redesign. Reproduce only; no send or schedule.",
+  "sources": [
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_27_23_16_PRACTICE.json",
+      "sha256": "a01182d7dde50769aa7901718699c3137d3c7e6734bb5a47bda643aaf4bb2e43",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-27T23:16:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_27_21_16_PRACTICE.json",
+      "sha256": "b56d50de0aa251bc9c17be6f4de58c0bc332898bed00535f8f4b6d72f2da4663",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-27T21:16:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_27_19_16_PRACTICE.json",
+      "sha256": "37047df06cf869432ac416f4ea0ea3289bf161d872317b94717a3fb6282e52b5",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-27T19:16:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_27_17_15_PRACTICE.json",
+      "sha256": "e81d296f83cab2ea2bc3a5b79876d134564c10a8773d84e037314c1cbc973cd8",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-27T17:15:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_27_13_15_PRACTICE.json",
+      "sha256": "4a5b4724b51a4394a69f3e98f83346a829aebc62459552f0328620ce2b726134",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-27T13:15:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_27_11_15_PRACTICE.json",
+      "sha256": "2356d67ba3100771d56a730adfc6118ea5b641a4e9b30ccc4519a12e2b3a1e39",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-27T11:15:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_27_5_15_PRACTICE.json",
+      "sha256": "b5289b26fde974e44371b7117b855c5b84019dd829f820b6bed4e6e2ae5e0948",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-27T05:15:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_27_3_14_PRACTICE.json",
+      "sha256": "74e4abfdbfff3e459536b4c69c879a5f18f0b0d639d2894c8f2bebdd0b28fb33",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-27T03:14:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_27_1_14_PRACTICE.json",
+      "sha256": "f1e7f730a5f54fbcd076aaaffb08c3e4391863efb726a81d32d72c913884b822",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-27T01:14:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_26_23_14_PRACTICE.json",
+      "sha256": "2c86bdec5c88c9b69d7ede53514c1084c8c3e05f2380d185ef9a4633977ce448",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-26T23:14:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_26_21_14_PRACTICE.json",
+      "sha256": "959bfc439b840a69d3abc1425dca4bc529a07de9855940be46c7066671336080",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-26T21:14:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_26_19_14_PRACTICE.json",
+      "sha256": "d5b0a77bcb346edcc0703dc0f454874dddece71f913aa030ff640177bc59c168",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-26T19:14:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_26_17_14_PRACTICE.json",
+      "sha256": "ba3dd51288a5a05a3b9035711f0b20aea84cf59f374b855713a0436b6e295cfb",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-26T17:14:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_26_15_14_PRACTICE.json",
+      "sha256": "daf00d6bc3a7d491c16164702d7554b6428ebf5b32fb660568064736dcc2e2df",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-26T15:14:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_26_11_13_PRACTICE.json",
+      "sha256": "7916836c760842701140838f9010852306ff5d6c4be9929d2fcb3b7d2b045f19",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-26T11:13:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_26_7_13_PRACTICE.json",
+      "sha256": "7fe49e85da342a6222cf3de4d79d568697a673d989a5fac87ef0b7fbabd2d3fd",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-26T07:13:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_26_3_13_PRACTICE.json",
+      "sha256": "90dc0b5eb6ddcdfbd6a197cda0cf8d8c724df320b62819f33b4c0c417a4a87b7",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-26T03:13:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_25_23_12_PRACTICE.json",
+      "sha256": "384087aafabed57dc9bb9632f4e49aa3e5455008c3e7ce88e5bed29860c587bc",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-25T23:12:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_25_21_12_PRACTICE.json",
+      "sha256": "b94858d10ffeb8016a2793d3b92a85763dce29c68c8c438d83552901fc4a4a69",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-25T21:12:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_25_19_12_PRACTICE.json",
+      "sha256": "276749cf42a29831495bd1a4bdeaa494803f133e1bf1736bb439bb1a16018694",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-25T19:12:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_25_8_54_PRACTICE.json",
+      "sha256": "c18b9295363e7404ff701cd6201926b1591c7f3f4c270d45069e95458b11f0bc",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-25T08:54:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_25_6_54_PRACTICE.json",
+      "sha256": "52c01b9f5ac938e77665c3c67f5ee0f91e52f5134a699a45e6342a2f456bda27",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-25T06:54:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_25_4_54_PRACTICE.json",
+      "sha256": "a8d2e1f82c5857b59c9e96a75304881f79a933c3aa89cc191c58ba55af812a2d",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-25T04:54:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_25_2_54_PRACTICE.json",
+      "sha256": "e441f9b889c8ec43cb73efa2a3bc82c0074496b567f688f0938635e4b6b6c8be",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-25T02:54:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_25_0_54_PRACTICE.json",
+      "sha256": "1571f03c382db30cbb8e3f4f54e8ca040e5aa3df2d0ef8b027d27ff6912c5f88",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-25T00:54:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_24_22_54_PRACTICE.json",
+      "sha256": "47ebb76235d76a4c6ac5bef0ebf3992d4bf8244818ee87b599611eaaaf05a780",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-24T22:54:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_24_20_53_PRACTICE.json",
+      "sha256": "bf282a24c7f81a58dcd463c97c3b1683f7e3c702305c9002da6478c8b55a7ce8",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-24T20:53:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_24_18_53_PRACTICE.json",
+      "sha256": "461de89c361c30e795d4aeec4a3d254b0bde1f1a5ec2b553abc4499b1c8dab1f",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-24T18:53:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_24_6_27_PRACTICE.json",
+      "sha256": "8efb1dfca8dd06f273f951af5e44c0ea846f8f9b00473e9d1ad269e0e8617d6e",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-24T06:27:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_24_4_27_PRACTICE.json",
+      "sha256": "6978ec095796c75cbb734f41e9cb5a3297809c9ebbc39e9d02a061117e5188c0",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-24T04:27:00+01:00"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_24_2_26_PRACTICE.json",
+      "sha256": "0dd2c74a773ca8fb7ef7fc37c050c9740687dcb5c802b7aaab880d7dec6b0f0a",
+      "track": "algarve_portimao_2023",
+      "date": "2026-11-24T02:26:00+01:00"
+    },
+    {
+      "path": "Championship Manager/TEST/league-04/round-04/sources.json",
+      "ref": "0dd0bbbaf8e90e1591fde1ff0f3554382b94f25c"
+    },
+    {
+      "url": "https://es2.assettohosting.com:10190/results/download/2026_11_25_23_12_PRACTICE.json",
+      "purpose": "Fastest practice BMW skin identity"
+    }
+  ],
+  "assets": [
+    {
+      "id": "ace-logo",
+      "path": "logo_source.png",
+      "kind": "logo",
+      "origin": "real",
+      "source_url": "https://raw.githubusercontent.com/assetto-corsa-elite/ace-server-rules/main/Championship%20Manager/sequences/league-04/round-04/post-race/assets/01-01_DRIVER_REPORT.png",
+      "credit": "ACE",
+      "sha256": "b6872236f59845b57c253d62b946056f5f8d4fa908270a058a11e44fd9d6cfb2",
+      "crop": [
+        25,
+        15,
+        210,
+        165
+      ]
+    },
+    {
+      "id": "portimao-aerial",
+      "path": "aerial.webp",
+      "kind": "track_photo",
+      "origin": "real",
+      "source_url": "https://media.formula1.com/image/upload/t_16by9Centre/c_lfill%2Cw_3392/q_auto/v1740000001/fom-website/2025/Miscellaneous/Portugal%20confirmed%20to%20return%20to%20F1%20calendar%20for%202027%20and%202028.webp",
+      "credit": "Formula 1 / AIA",
+      "sha256": "afd20ecf5a01abdc8c0c9d400825c57df52c5697c34e0e53e8c3503a3eaf309a",
+      "track_id": "algarve_portimao_2023",
+      "view_id": "full-circuit-overhead",
+      "source_image_id": "f1-portugal-return-aerial"
+    },
+    {
+      "id": "portimao-panorama",
+      "path": "panorama.jpg",
+      "kind": "track_photo",
+      "origin": "real",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Aut%C3%B3dromo_Internacional_do_Algarve_-_Portim%C3%A3o_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2853657009024%29.jpg",
+      "credit": "Vitor Oliveira / CC BY-SA 2.0",
+      "sha256": "24e0095b3f92300f5eee099ed4b95dbe33239caf209d4710f6924464c0b8bf13",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "transform": "Resized and cropped for poster panel",
+      "track_id": "algarve_portimao_2023",
+      "view_id": "grandstand-final-sector",
+      "source_image_id": "wikimedia-53657009024"
+    },
+    {
+      "id": "portimao-map",
+      "path": "map.png",
+      "kind": "track_map",
+      "origin": "real",
+      "source_url": "https://es2.assettohosting.com:10190/content/tracks/algarve_portimao_2023/map.png",
+      "credit": "ACSM / track author",
+      "sha256": "a29d4a192dedc794c7c2aad343578873a9a00c7493ab2a2728ec4ca40358fc1e",
+      "track_id": "algarve_portimao_2023",
+      "view_id": "server-layout-map",
+      "source_image_id": "acsm-algarve-2023-map"
+    },
+    {
+      "id": "lil-bmw",
+      "path": "lil-bmw.jpg",
+      "kind": "car_skin",
+      "origin": "real",
+      "source_url": "https://es2.assettohosting.com:10190/content/cars/lmgt3_bmw_m4_gt3/skins/_numberplate_default/preview.jpg",
+      "credit": "ACSM / team skins",
+      "sha256": "dc73720423b465e35b7a29b445747736f67292f5b55c02a8c0201af06f855b4c",
+      "car_model": "lmgt3_bmw_m4_gt3",
+      "skin_id": "_numberplate_default"
+    },
+    {
+      "id": "eugene-bmw",
+      "path": "bmw.jpg",
+      "kind": "car_skin",
+      "origin": "real",
+      "source_url": "https://es2.assettohosting.com:10190/content/cars/lmgt3_bmw_m4_gt3/skins/MMMNuts%20%2313/preview.jpg",
+      "credit": "ACSM / team skins",
+      "sha256": "50e55678fbc6044a9d727f67a1af8a96a59a6f1994c32a584aa9c7317a186683",
+      "car_model": "lmgt3_bmw_m4_gt3",
+      "skin_id": "MMMNuts #13"
+    },
+    {
+      "id": "kaas-amg",
+      "path": "amg.jpg",
+      "kind": "car_skin",
+      "origin": "real",
+      "source_url": "https://es2.assettohosting.com:10190/content/cars/lmgt3_mercedes_amg_gt3_evo/skins/Blue%20Hue/preview.jpg",
+      "credit": "ACSM / team skins",
+      "sha256": "48e6d32cfc6ba8416d6d3ffd562721b33039aba9ff3874cf08ec7b0d6319e797",
+      "car_model": "lmgt3_mercedes_amg_gt3_evo",
+      "skin_id": "Blue Hue"
+    },
+    {
+      "id": "verst-lexus",
+      "path": "lexus.jpg",
+      "kind": "car_skin",
+      "origin": "real",
+      "source_url": "https://es2.assettohosting.com:10190/content/cars/ng_lexus_rcf_gt3/skins/2024%20WEC%2078%20Akkodis%20ASP%20_URD%20to%20ACF%20r8/preview.jpg",
+      "credit": "ACSM / team skins",
+      "sha256": "9a510b1577978338d9db71a0c990278e35cfa17fa16b0ca39cb7fe7ad3c6b5dc",
+      "car_model": "ng_lexus_rcf_gt3",
+      "skin_id": "2024 WEC 78 Akkodis ASP _URD to ACF r8"
+    },
+    {
+      "id": "lil-ford",
+      "path": "ford.jpg",
+      "kind": "car_skin",
+      "origin": "real",
+      "source_url": "https://es2.assettohosting.com:10190/content/cars/ford_mustang_gt3/skins/Royall%20Simsports/preview.jpg",
+      "credit": "ACSM / team skins",
+      "sha256": "aa12be9d3d7081d17735d537fca887f2aca93ecf692bb6e4297384d925c47462",
+      "car_model": "ford_mustang_gt3",
+      "skin_id": "Royall Simsports"
+    }
+  ],
+  "posters": [
+    {
+      "id": "01_Practice_Highlights",
+      "role": "practice_highlights",
+      "title": "Practice / the sharp end",
+      "sequence_id": "portimao-practice",
+      "track_id": "algarve_portimao_2023",
+      "track_label": "PORTIMAO",
+      "round_label": "LEAGUE 04 / 28 NOV 2026",
+      "logo_asset": "ace-logo",
+      "track_views": [
+        "portimao-aerial"
+      ],
+      "method_note": "Selected: six fastest clean bests / 31 saved sessions, 24-27 Nov / fuel and BoP vary",
+      "data": {
+        "drivers": [
+          {
+            "name": "LilCoughDrop",
+            "laps": 64,
+            "best_lap_ms": 100563,
+            "car_label": "BMW / -10 kg",
+            "car_asset": "lil-bmw",
+            "car_model": "lmgt3_bmw_m4_gt3",
+            "skin_id": "_numberplate_default"
+          },
+          {
+            "name": "Kaasglenneman",
+            "laps": 107,
+            "best_lap_ms": 100992,
+            "car_label": "AMG / +0 kg",
+            "car_asset": "kaas-amg",
+            "car_model": "lmgt3_mercedes_amg_gt3_evo",
+            "skin_id": "Blue Hue"
+          },
+          {
+            "name": "Eugene Mulin",
+            "laps": 216,
+            "best_lap_ms": 101512,
+            "car_label": "BMW / -10 kg",
+            "car_asset": "eugene-bmw",
+            "car_model": "lmgt3_bmw_m4_gt3",
+            "skin_id": "MMMNuts #13"
+          },
+          {
+            "name": "Dragos56",
+            "laps": 99,
+            "best_lap_ms": 101692,
+            "car_label": "AMG / +0 kg"
+          },
+          {
+            "name": "BananaBreeze",
+            "laps": 91,
+            "best_lap_ms": 101823,
+            "car_label": "Audi / +15 kg"
+          },
+          {
+            "name": "Versthappening",
+            "laps": 44,
+            "best_lap_ms": 101928,
+            "car_label": "Lexus / +10 kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02_Practice_Field_Report",
+      "role": "practice_field",
+      "title": "Practice / complete field",
+      "sequence_id": "portimao-practice",
+      "track_id": "algarve_portimao_2023",
+      "track_label": "PORTIMAO",
+      "round_label": "LEAGUE 04 / 28 NOV 2026",
+      "logo_asset": "ace-logo",
+      "track_views": [
+        "portimao-aerial"
+      ],
+      "method_note": "All 19 drivers / best laps: zero cuts, 80-150s / recorded laps include cut and out-lap records",
+      "data": {
+        "drivers": [
+          {
+            "name": "LilCoughDrop",
+            "laps": 64,
+            "best_lap_ms": 100563,
+            "car_label": "BMW / -10 kg",
+            "car_asset": "lil-bmw",
+            "car_model": "lmgt3_bmw_m4_gt3",
+            "skin_id": "_numberplate_default"
+          },
+          {
+            "name": "Kaasglenneman",
+            "laps": 107,
+            "best_lap_ms": 100992,
+            "car_label": "AMG / +0 kg",
+            "car_asset": "kaas-amg",
+            "car_model": "lmgt3_mercedes_amg_gt3_evo",
+            "skin_id": "Blue Hue"
+          },
+          {
+            "name": "Eugene Mulin",
+            "laps": 216,
+            "best_lap_ms": 101512,
+            "car_label": "BMW / -10 kg",
+            "car_asset": "eugene-bmw",
+            "car_model": "lmgt3_bmw_m4_gt3",
+            "skin_id": "MMMNuts #13"
+          },
+          {
+            "name": "Dragos56",
+            "laps": 99,
+            "best_lap_ms": 101692,
+            "car_label": "AMG / +0 kg"
+          },
+          {
+            "name": "BananaBreeze",
+            "laps": 91,
+            "best_lap_ms": 101823,
+            "car_label": "Audi / +15 kg"
+          },
+          {
+            "name": "Versthappening",
+            "laps": 44,
+            "best_lap_ms": 101928,
+            "car_label": "Lexus / +10 kg"
+          },
+          {
+            "name": "Old_Fella",
+            "laps": 94,
+            "best_lap_ms": 101976,
+            "car_label": "Lexus / +10 kg"
+          },
+          {
+            "name": "Vani11a_1ce",
+            "laps": 48,
+            "best_lap_ms": 102524,
+            "car_label": "Audi / +15 kg"
+          },
+          {
+            "name": "Andy Thompson",
+            "laps": 87,
+            "best_lap_ms": 103048,
+            "car_label": "BMW / -10 kg"
+          },
+          {
+            "name": "Muchacho_AC",
+            "laps": 21,
+            "best_lap_ms": 103223,
+            "car_label": "Ferrari / +0 kg"
+          },
+          {
+            "name": "GreEZ",
+            "laps": 41,
+            "best_lap_ms": 103927,
+            "car_label": "Lamborghini / +0 kg"
+          },
+          {
+            "name": "Saturn",
+            "laps": 20,
+            "best_lap_ms": 104108,
+            "car_label": "Audi / +15 kg"
+          },
+          {
+            "name": "Otherside",
+            "laps": 56,
+            "best_lap_ms": 104151,
+            "car_label": "BMW / -10 kg"
+          },
+          {
+            "name": "Azzie",
+            "laps": 59,
+            "best_lap_ms": 105399,
+            "car_label": "Toyota / +0 kg"
+          },
+          {
+            "name": "THE_NOOB_DOC",
+            "laps": 58,
+            "best_lap_ms": 107363,
+            "car_label": "Audi / +15 kg"
+          },
+          {
+            "name": "EAO Hector",
+            "laps": 13,
+            "best_lap_ms": 130520,
+            "car_label": "BMW / -10 kg"
+          },
+          {
+            "name": "BRGT Tony Blackberry",
+            "laps": 1,
+            "best_lap_ms": null,
+            "car_label": "NO CLEAN BEST"
+          },
+          {
+            "name": "Ezequiel Bernardo",
+            "laps": 4,
+            "best_lap_ms": null,
+            "car_label": "NO CLEAN BEST"
+          },
+          {
+            "name": "Cyber",
+            "laps": 9,
+            "best_lap_ms": null,
+            "car_label": "NO CLEAN BEST"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03_Portimao_Forecast",
+      "role": "forecast",
+      "title": "Forecast / title pressure",
+      "sequence_id": "portimao-forecast",
+      "track_id": "algarve_portimao_2023",
+      "track_label": "PORTIMAO",
+      "round_label": "LEAGUE 04 / 28 NOV 2026",
+      "logo_asset": "ace-logo",
+      "track_views": [
+        "portimao-panorama"
+      ],
+      "method_note": "Championship after Nordschleife / official entry skins / points are actual standings, not predictions",
+      "data": {
+        "drivers": [
+          {
+            "name": "LilCoughDrop",
+            "value": 104,
+            "car_asset": "lil-ford",
+            "car_model": "ford_mustang_gt3",
+            "skin_id": "Royall Simsports"
+          },
+          {
+            "name": "Versthappening",
+            "value": 62,
+            "car_asset": "verst-lexus",
+            "car_model": "ng_lexus_rcf_gt3",
+            "skin_id": "2024 WEC 78 Akkodis ASP _URD to ACF r8"
+          },
+          {
+            "name": "Eugene Mulin",
+            "value": 52,
+            "car_asset": "eugene-bmw",
+            "car_model": "lmgt3_bmw_m4_gt3",
+            "skin_id": "MMMNuts #13"
+          }
+        ],
+        "teams": [
+          {
+            "name": "Pirates of the Carribean",
+            "value": 112
+          },
+          {
+            "name": "Blue Hue Racing",
+            "value": 72
+          },
+          {
+            "name": "The Heart of Binning",
+            "value": 67
+          },
+          {
+            "name": "MMMNuts",
+            "value": 58
+          },
+          {
+            "name": "Burnout_Baddies",
+            "value": 51
+          }
+        ],
+        "driver_title": "TOP THREE / POINTS BEFORE PORTIMAO",
+        "team_title": "TOP FIVE TEAMS / POINTS BEFORE PORTIMAO"
+      }
+    },
+    {
+      "id": "04_Race_Essentials",
+      "role": "pre_race_essentials",
+      "title": "Race essentials",
+      "sequence_id": "portimao-briefing",
+      "track_id": "algarve_portimao_2023",
+      "track_label": "PORTIMAO",
+      "round_label": "LEAGUE 04 / 28 NOV 2026",
+      "logo_asset": "ace-logo",
+      "track_views": [
+        "portimao-map"
+      ],
+      "method_note": "28 Nov / configured settings / air +/-2 C; road +/-1 C / mandatory stop inside blue window",
+      "data": {
+        "sessions": [
+          {
+            "time_cet": "14:30",
+            "label": "PRACTICE",
+            "minutes": 60
+          },
+          {
+            "time_cet": "15:30",
+            "label": "QUALIFYING",
+            "minutes": 30
+          },
+          {
+            "time_cet": "16:00",
+            "label": "RACE",
+            "minutes": 60,
+            "extra_lap": true
+          }
+        ],
+        "race_minutes": 60,
+        "pit_window_minutes": [
+          10,
+          50
+        ],
+        "cut_warnings": 12,
+        "restrictor_laps": 1,
+        "wheels_out": 3,
+        "settings": {
+          "fuel": "100%",
+          "tyre wear": "230%",
+          "damage": "30%",
+          "time progression": "15x",
+          "air / road": "23 / 28 C",
+          "tyres": "S8M"
+        }
+      }
+    },
+    {
+      "id": "05_Driver_Team_Standings",
+      "role": "pre_race_standings",
+      "title": "Championship / full field",
+      "sequence_id": "portimao-briefing",
+      "track_id": "algarve_portimao_2023",
+      "track_label": "PORTIMAO",
+      "round_label": "LEAGUE 04 / 28 NOV 2026",
+      "logo_asset": "ace-logo",
+      "track_views": [
+        "portimao-map"
+      ],
+      "method_note": "Complete championship standings after Nordschleife / before Portimao / bar length = points",
+      "data": {
+        "drivers": [
+          {
+            "name": "LilCoughDrop",
+            "value": 104
+          },
+          {
+            "name": "Versthappening",
+            "value": 62
+          },
+          {
+            "name": "Eugene Mulin",
+            "value": 52
+          },
+          {
+            "name": "Kaasglenneman",
+            "value": 50
+          },
+          {
+            "name": "BananaBreeze",
+            "value": 37
+          },
+          {
+            "name": "Muchacho_AC",
+            "value": 24
+          },
+          {
+            "name": "Dragos56",
+            "value": 22
+          },
+          {
+            "name": "bluee",
+            "value": 21
+          },
+          {
+            "name": "Vani11a_1ce",
+            "value": 14
+          },
+          {
+            "name": "Andy Thompson",
+            "value": 14
+          },
+          {
+            "name": "Tokai Teio",
+            "value": 8
+          },
+          {
+            "name": "Otherside",
+            "value": 6
+          },
+          {
+            "name": "Old_Fella",
+            "value": 5
+          },
+          {
+            "name": "GreEZ",
+            "value": 4
+          },
+          {
+            "name": "Moises B",
+            "value": 2
+          },
+          {
+            "name": "Vern7",
+            "value": 2
+          },
+          {
+            "name": "Saturn",
+            "value": 1
+          },
+          {
+            "name": "Tony Blackberry",
+            "value": 0
+          },
+          {
+            "name": "THE_NOOB_DOC",
+            "value": 0
+          },
+          {
+            "name": "EAO Hector",
+            "value": 0
+          },
+          {
+            "name": "JxstMosa_",
+            "value": 0
+          },
+          {
+            "name": "Attack heli (Quitting school)",
+            "value": 0
+          },
+          {
+            "name": "Cyber",
+            "value": 0
+          }
+        ],
+        "teams": [
+          {
+            "name": "Pirates of the Carribean",
+            "value": 112
+          },
+          {
+            "name": "Blue Hue Racing",
+            "value": 72
+          },
+          {
+            "name": "The Heart of Binning",
+            "value": 67
+          },
+          {
+            "name": "MMMNuts",
+            "value": 58
+          },
+          {
+            "name": "Burnout_Baddies",
+            "value": 51
+          },
+          {
+            "name": "ACE BRB SQUAD",
+            "value": 24
+          },
+          {
+            "name": "Sawit Racing",
+            "value": 23
+          },
+          {
+            "name": "Damsels in Distress",
+            "value": 14
+          },
+          {
+            "name": "Lambda Racing",
+            "value": 4
+          },
+          {
+            "name": "Blackout Sim Racing",
+            "value": 3
+          },
+          {
+            "name": "RushHour",
+            "value": 0
+          },
+          {
+            "name": "Zero Grip Racing",
+            "value": 0
+          },
+          {
+            "name": "GrassMowers",
+            "value": 0
+          },
+          {
+            "name": "HOTNOOBIES",
+            "value": 0
+          }
+        ]
+      }
+    }
+  ]
+}

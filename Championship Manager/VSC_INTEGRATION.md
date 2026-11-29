@@ -211,3 +211,8 @@ Implement the dedicated `temporary_results` phase/category from [TEMPORARY_RESUL
 ## Required native-token rendering fix
 
 Follow DISCORD_RENDERING.md for every CM create/edit path, including all result stages, briefings, announcements, manual export and carousels. Remove transforms that strip underscores or escape serialized native tokens; the observed `<:d:1421989163456004306>` must serialize as the bound `<:d_:1421989163456004306>`. Use `render_template`/`native_emoji` and the final content boundary with expectations retained from canonical rendering. Reject unknown IDs or damaged delimiters. Reuse TEST suppression and driver bindings. Repair known affected messages through the existing ledger without recreating posts or pinging users/everyone. Verify published create and edit results in the TEST destination; an editor preview is insufficient. Preserve existing architecture, permissions and delivery gates.
+
+
+## Shared poster engine — mandatory
+
+Read [POSTER_ENGINE.md](POSTER_ENGINE.md) before generating or changing posters. Use `tools/posters.py` with `config/posters.json` for every production mode. Apply the approved Temporary Results design across stages: real skins, data-bearing graphical compositions, restrained exact tables and different original track views between sequences. Retain the round's view-usage state and source registry. Follow the role/data contracts and inspect every final PNG; a generated sidecar starts pending and is not an automatic visual approval. Preserve full-field reports, poster counts, post nomenclature and publication gates. The historical Portimao example is reproducible but is not an automatic delivery package. Actual CM worker integration remains in the CM application.

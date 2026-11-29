@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "reference": "Portimao Temporary Results approved 2026-11-29",
+  "canvas": [
+    2200,
+    3300
+  ],
+  "colors": {
+    "background": "#091426",
+    "panel": "#14243b",
+    "text": "#f5f8ff",
+    "muted": "#a5b7cf",
+    "grid": "#24354c",
+    "accent": "#3987ff",
+    "warning": "#ffbd59"
+  },
+  "palette": [
+    "#3987ff",
+    "#43dce2",
+    "#bf98ff",
+    "#ff657a",
+    "#7fe1a1",
+    "#f4ba72"
+  ],
+  "minimum_font_size": 21,
+  "max_comparison_rows": 32,
+  "roles": {
+    "practice_highlights": {
+      "layout": "pace"
+    },
+    "practice_field": {
+      "layout": "field",
+      "table_exception": "complete best laps and recorded lap counts"
+    },
+    "forecast": {
+      "layout": "forecast"
+    },
+    "pre_race_essentials": {
+      "layout": "briefing"
+    },
+    "pre_race_standings": {
+      "layout": "rankings"
+    },
+    "qualifying_highlights": {
+      "layout": "pace"
+    },
+    "qualifying_report": {
+      "layout": "field",
+      "table_exception": "complete qualifying lap times and counts"
+    },
+    "qualifying_teams": {
+      "layout": "teams"
+    },
+    "race_podium": {
+      "layout": "podium"
+    },
+    "race_classification": {
+      "layout": "classification"
+    },
+    "race_consistency": {
+      "layout": "consistency"
+    },
+    "race_positions": {
+      "layout": "series"
+    },
+    "race_gaps": {
+      "layout": "series"
+    },
+    "race_gaps_top5": {
+      "layout": "series"
+    },
+    "driver_standings": {
+      "layout": "standings"
+    },
+    "team_standings": {
+      "layout": "standings"
+    },
+    "next_round_forecast": {
+      "layout": "forecast"
+    },
+    "temporary_results": {
+      "layout": "results"
+    }
+  }
+}

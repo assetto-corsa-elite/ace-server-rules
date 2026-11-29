@@ -46,3 +46,8 @@ Read [TEMPORARY_RESULTS.md](TEMPORARY_RESULTS.md) before producing or integratin
 ## Shared writing engine and native Discord markup
 
 Read [DISCORD_RENDERING.md](DISCORD_RENDERING.md) before changing generation, exports or send/edit formatting. All phases, manual copy and TEST share `tools/feed.py` serialization. Preserve literal `d_` and native mentions; never strip/escape native-token underscores or emit literal emoji shortcodes as final output. Require the common final boundary on create and edit. Repair existing messages through their ledger IDs with mentions suppressed. Actual published-view evidence is required before claiming live resolution.
+
+
+## Shared poster engine — mandatory
+
+Read [POSTER_ENGINE.md](POSTER_ENGINE.md) before generating or changing posters. Use `tools/posters.py` with `config/posters.json` for every production mode. Apply the approved Temporary Results design across stages: real skins, data-bearing graphical compositions, restrained exact tables and different original track views between sequences. Retain the round's view-usage state and source registry. Follow the role/data contracts and inspect every final PNG; a generated sidecar starts pending and is not an automatic visual approval. Preserve full-field reports, poster counts, post nomenclature and publication gates. The historical Portimao example is reproducible but is not an automatic delivery package. Actual CM worker integration remains in the CM application.
