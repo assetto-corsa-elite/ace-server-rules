@@ -135,7 +135,7 @@ Include round/date, ready timestamp, review revision, ACSM verification status, 
 
 Use the actual stored draft/preview link for internal checking where CM supports it. Before publication the public Results jump link does not yet exist, so do not fabricate it. The results announcement obtains its jump link only after the full Results sequence is delivered.
 
-Persist the notification message ID with the ready revision. Update it after an amendment and mark a stale sequence blocked while it is regenerated. An ambiguous notification send is reconciled through the normal delivery ledger. The notification gives the organizer a current verification summary. Only explicit owner closure of the round review authorizes final publication; it starts no silence timeout.
+Persist the notification message ID with the ready revision. Update it after an amendment and mark a stale sequence blocked while it is regenerated. An ambiguous notification send is reconciled through the normal delivery ledger. The notification gives the organizer a current verification summary. Explicit owner closure makes the same-round package eligible for readiness. Send the owner-tagged Publish / Hold notification only after complete current content and verification; only Publish authorizes delivery. It starts no silence timeout. See [the single process entry point](VSC_INTEGRATION.md#github-publication-to-owner-notification--current-process) for webhook configuration, retries and diagnostics.
 
 ## Deadline monitoring and acceptance tests
 

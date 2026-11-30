@@ -1,0 +1,39 @@
+name: Notify Championship Manager
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Championship Manager/catalog.json'
+      - 'Championship Manager/sequences/**'
+      - 'Championship Manager/TEST/**'
+      - 'Championship Manager/config/*.json'
+      - 'Championship Manager/schemas/*.json'
+      - 'Championship Manager/stewarding/**'
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cm-content-webhook
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          sparse-checkout: /Championship Manager/tools/notify_cm.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Send signed import signal with bounded retry
+        env:
+          CM_WEBHOOK_URL: ${{ secrets.CM_WEBHOOK_URL }}
+          CM_WEBHOOK_SECRET: ${{ secrets.CM_WEBHOOK_SECRET }}
+          GH_TOKEN: ${{ github.token }}
+        run: python "Championship Manager/tools/notify_cm.py"

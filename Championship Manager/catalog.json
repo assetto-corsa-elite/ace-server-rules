@@ -116,8 +116,8 @@
   "config_sha256": {
     "config/emojis.json": "eab5084336a0781cb9422153171c371ab1fd59a455c67f7dadda8fe753a948dd",
     "config/identities.json": "1763b97e761c9d68e98efaed0387fc93ba623b988211eda5fa5bf6b67815b2f9",
-    "config/publication.json": "4591b351d120d74c041a7973e62a4ef6b732d68ddbc2ff81a37fbe9178077c6c",
-    "config/stewarding.json": "b4a28e98a6b054a5eae61589516847a918d9af61e90ec7567b24b074dc090d06"
+    "config/publication.json": "125d0fbafdb06ca691819382a6f5a2865fc007f4c49c4cdaf4cb2b6653bcd5b5",
+    "config/stewarding.json": "308f65e1a110c89b91089622b66e1c477a042d9f163c9e3c8ae88594b0908d01"
   },
   "stewarding_history": {
     "path": "stewarding/history.json",

@@ -30,7 +30,7 @@ CM verifies the gate on import and before delivery, preserves its private approv
 
 ## Final-results safety gate
 
-Only the owner's explicit **Close Stewarding Review** action in CM, for the current league/round/review revision, authorizes the final sequences. An individual penalty application is not round closure. Include zero-penalty reviews. Remove the former one-hour auto-approval path; silence never authorizes final publication. This closure is the authorization, so do not add another hour or a second redundant approval after it.
+Only the owner's explicit **Close Stewarding Review** action, for the current league/round/review revision, makes final results eligible for readiness. An individual penalty application is not round closure. Include zero-penalty reviews. Once complete current content and verification are available, CM tags the owner with **Publish / Hold**; only Publish authorizes delivery. No timeout, clock time or silence authorizes publication. See the [single webhook/process entry point](VSC_INTEGRATION.md#github-publication-to-owner-notification--current-process).
 
 Keep verified ACSM adjustments, refreshed official snapshots and matching ChatGPT-produced final assets as prerequisites. If they are missing/stale, retain the closure for its exact review revision and show the real blocker; do not fabricate content or release early. Changes to the review/results invalidate its old closure and dependent content. Resume idempotently after readiness/restart and announce only after complete delivery. The existing source review checks do not prove that CM has actually recorded an owner closure: VSC must enforce and audit this runtime gate.
 

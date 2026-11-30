@@ -142,14 +142,16 @@
   },
   "publication_validation": {
     "owner": "organizer_user_id_from_CM_UI",
-    "mode": "explicit_round_stewarding_closure",
+    "mode": "explicit_owner_publish_after_round_closure",
     "timeout_seconds": 0,
     "auto_validate_only_without_owner_response": false,
     "closure_action": "Close Stewarding Review",
     "scope": "current championship, round and verified review revision",
     "revision_change_requires_new_closure": true,
     "requires_verified_numeric_application": true,
-    "requires_matching_producer_content": true
+    "requires_matching_producer_content": true,
+    "closure_grants_publication_approval": false,
+    "ready_notification_controls": ["Publish", "Hold"]
   },
   "permanent_buttons": [
     "Apply a penalty",

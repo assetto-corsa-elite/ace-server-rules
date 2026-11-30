@@ -59,15 +59,15 @@ At the first maximum, surface the required round-ban decision. At the second max
 
 Practice remains allowed before the round-ban window. Servers and Discord bans remain manual.
 
-## Owner closure triggers final publication
+## Owner closure enables final-results readiness
 
-The owner alone closes the current round's Stewarding Review in the CM Stewarding feature, including an explicit zero-penalty closure when applicable. Use an owner-only **Close Stewarding Review** action bound to championship, round and current review revision. It confirms that the owner has finished deciding the round and authorizes its final-results sequence. Merely applying an individual sanction, viewing a panel, reaching Sunday evening or receiving no response does not close the round.
+The owner alone closes the current round's Stewarding Review in the CM Stewarding feature, including an explicit zero-penalty closure when applicable. Use an owner-only **Close Stewarding Review** action bound to championship, round and current review revision. It confirms that the owner has finished deciding the round and enables its final-results readiness; it does not replace the notification's separate Publish decision. Merely applying an individual sanction, viewing a panel, reaching Sunday evening or receiving no response does not close the round.
 
 This supersedes the former one-hour no-response publication window. Disable/cancel those timers; **no automatic validation or closure by silence**. Sunday 23:00 remains an operational finalization target, never authorization. There is no separate fixed final-publication hour and no additional one-hour wait after valid closure.
 
 Persist the actor, closed review revision, championship/round, closure timestamp and verified result fingerprint. Serialize closure, amendments and publication under the same round lock. A changed decision/result revision invalidates the old closure and stale content; require owner closure of the new review revision. Repeated clicks/restarts must not duplicate release or penalties. Reconcile pending numeric operations before release; use official refreshed classifications and matching ChatGPT-produced assets. Closure does not bypass unavailable/stale content: show Awaiting content producer or the actual verification blocker, then continue when the matching package arrives without fabricating a new review decision.
 
-After closure and verified final-content readiness, deliver Qualifying Report → Race Results → Stewarding Review → Race Insights → Driver/Team Standings → Next-Round Forecast. Send the three-message Results Announcement only after complete final-sequence delivery. Keep the owner notification informational with the current sanctions and blockers; it starts no countdown.
+After closure, verified final-content readiness and the owner's separate Publish decision, deliver Qualifying Report → Race Results → Stewarding Review → Race Insights → Driver/Team Standings → Next-Round Forecast. Send the three-message Results Announcement only after complete final-sequence delivery. The owner notification includes Publish / Hold and current sanctions/blockers. Only Publish authorizes the exact current version; it starts no countdown. The [webhook/process section](VSC_INTEGRATION.md#github-publication-to-owner-notification--current-process) is the single configuration and diagnostic entry point.
 
 ## CM destination fields
 

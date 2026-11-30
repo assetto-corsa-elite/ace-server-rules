@@ -6,6 +6,7 @@ ACE publication feed for Championship Manager. ChatGPT/Codex authors the posts a
 ## Required VSC implementation handoff
 
 Start with [VSC_INTEGRATION.md](VSC_INTEGRATION.md). It assigns responsibilities and specifies the native **Post Results** section: existing championship tabs, sequences, stewarding, penalty/publication histories and owner configuration. Both native CM and Discord actions use the same persistent backend. Read this guide before implementation.
+Its [GitHub publication to owner notification](VSC_INTEGRATION.md#github-publication-to-owner-notification--current-process) section is the single setup and diagnostic entry point for push/webhook import, TEST destinations, retries, round closure and Publish/Hold. A committed workflow is not proof of an active relay or received Discord tag.
 
 ## Entry point
 

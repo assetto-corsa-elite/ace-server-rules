@@ -3,6 +3,49 @@
 **Current scheduling and approval authority:** read [SCHEDULE.md](SCHEDULE.md). Its owner-confirmed timings and explicit validation/round-closure gates supersede older scheduling or timeout wording.
 **Required reading before implementing or changing CM's league publishing integration.** This document is the implementation entry point. All user-facing CM labels and Discord copy must be in English.
 
+## GitHub publication to owner notification — current process
+
+This section is the single configuration/diagnostic entry point for the producer-to-CM signal. It supersedes older wording equating review closure with publication approval. The schedule starts **producer preparation**, not CM publication. ChatGPT produces the English files and PNGs; CM never rewrites or regenerates them.
+
+### Producer publication and readiness
+
+Source: `assetto-corsa-elite/ace-server-rules`, branch `main`, directory `Championship Manager/`. Keep the existing schema: change a finished manifest's `status` from `draft` to `ready`, update its revision and content/asset hashes, and update its matching entry and hash in `catalog.json` **in the same commit**. Complete text, PNGs, declared sizes, presentation, references and protected-phase source approvals must validate. Ready Final Results also require their approved source review/result references. No new schema state or manual “notify CM” command is introduced.
+
+The `Notify Championship Manager` Actions workflow runs on content pushes automatically. Documentation-only changes do not send an import signal. Draft/incomplete packages do not tag anyone. A later completing push triggers reevaluation. A missing/invalid sequence is diagnosed separately and cannot block unrelated complete sequences; actual `requires_sequences` delivery dependencies still block dependent publications, never unrelated ones.
+
+### Webhook configuration
+
+1. In CM, retain the existing championship-to-`league_id` and guild mapping. Configure **Results-ready alerts channel ID**, or **TEST alerts channel ID** for TEST. Select a channel or enter its snowflake; a forum post uses its thread ID. No destination is invented. Configure the TEST Stewarding panel destination separately or explicitly select the common TEST destination.
+2. Set the private `CM_GITHUB_WEBHOOK_SECRET` environment variable on the CM host (at least 32 characters) before starting the installed executable. Set repository Actions secret **CM_WEBHOOK_SECRET** to that same value. Never commit or log it.
+3. Provide an owner-controlled HTTPS relay/reverse proxy that forwards **only POST `/hooks/github/post-results`** to CM's loopback listener (`127.0.0.1:8766`). Do not expose the dashboard, `/api/`, ACSM, credentials or other applications. Set repository Actions secret **CM_WEBHOOK_URL** to the HTTPS import-only URL, ending exactly `/hooks/github/post-results`, without query credentials. Redirects are refused.
+4. Enable Actions on the default branch. No self-hosted runner is required: the workflow uses GitHub-hosted Ubuntu. It sends `X-GitHub-Event: push`, a stable `actions-RUN_ID-RUN_ATTEMPT` delivery ID and `X-Hub-Signature-256` HMAC-SHA256 over the exact UTF-8 body.
+
+This workflow is an outbound signed webhook transport; it is **not** a pre-existing GitHub repository Settings webhook. Adding the workflow does not provision an HTTPS relay, secrets or a running updated CM. Report those activation states separately.
+
+### Reception, retries and diagnostics
+
+CM authenticates before accepting the body, checks the exact repository/branch and affected content paths, and durably journals delivery ID and commit SHA before HTTP 202. This acknowledges **receipt**, not successful import or permission to publish. Duplicate IDs cannot change payload; duplicate SHA signals do not create another import operation.
+
+The existing worker imports catalog/config/manifests/text/PNG at the received SHA, never mixing revisions. It records each sequence ID, league/round, status and validation errors. It rejects rollback/divergent history instead of replacing newer content. Global catalog/config failure retains the prior valid snapshot and blocks release; isolated package failures retain named diagnostics and let independent sequences progress.
+
+Transport retries are bounded (10 attempts with backoff); Actions failures remain visible. The scheduled workflow reconciles current `main` every 15 minutes, so an unavailable host or superseded/dropped Actions run is recovered without a manual command. GitHub may delay scheduled jobs: this is not a hard deadline guarantee. Once received, CM persists import retry/backoff and leases across restart. The existing bounded refresh remains an additional discovery fallback; it does not prove webhook receipt.
+
+After integrity and action-specific readiness checks, CM queues one owner notification through its existing durable delivery ledger. It contains the championship, exact round, sequence/revision and **Publish / Hold**. Only the actual configured owner account may act; every interaction is freshly checked and unauthorized clicks are ephemeral with no mutation. No intermediate preview workflow is required.
+
+Keep a single guild/channel/message identity per sequence's readiness notification. A changed package invalidates approval and edits the receipted message without another owner ping; uncertain sends must be reconciled before retry, never blindly resent. Changing a receipted notification's destination requires controlled recovery. A restart or duplicate signal must not add a tag. Content edits are not new Discord publications.
+
+For a missing tag, inspect in order: source `ready` and catalog hashes → Actions run/transport receipt → local authenticated `GET /api/post-results/webhook` delivery ID/SHA/import state/error → feed per-sequence validation and championship mapping → current-round closure/ACSM fingerprints for finals → configured alerts/thread and bot permissions → readiness job/delivery receipt or uncertain-send reconciliation. `/health` proves only service availability; `/api/state` is a broader dashboard query and is not used by the webhook or private bot endpoints.
+
+### Round closure and TEST acceptance
+
+Each permanent-panel page belongs to one round and shows only that round's history. **Open stewarding buttons** opens ephemeral Apply/Cancel choices. Apply: current verified ENTRANTS driver → incident → sanction → required reason for outstanding/bans → summary → Add another penalty or Apply. Apply rechecks League Stewards/Super Admin authorization, accepts one durable bundle and, in LIVE only, schedules verified ACSM effects. Cancel: driver/retained identity → exact active component → required cancellation reason → reversal summary → Apply; Super Admin only, append-only history and verified component reversal. No menu selection alone applies anything.
+
+**Close Stewarding Review** is owner-only, names the displayed round/revision, shows unverified work and requires a private confirmation. It closes that round only, including zero penalties. It is **eligibility, not publication approval**. Final Results require both a complete current producer package and closure of the same current review, plus verified numeric effects/current source fingerprints. Package first: closure causes worker reevaluation without a new push. Closure first: package import causes reevaluation. Both orders converge on one notification with **Publish / Hold**; only Publish authorizes the exact version subject to schedule/dependencies. Hold persists; silence never grants approval.
+
+TEST uses only `test-` sequence IDs and explicit TEST destinations. TEST review closure writes only the isolated simulation ledger, not LIVE review/sanctions. Every TEST notification/panel starts **TEST AUTOMATIC POST RESULTS**. Only a readiness notification may tag the owner; TEST result posts, driver mentions, everyone, navigation edits and sanctions remain suppressed. TEST readiness decisions do not automatically queue result publication. Keep generic simulation-ledger diagnostics distinct from validated producer-package readiness.
+
+Acceptance must link source commit → webhook delivery ID → CM import acknowledgment → actual Discord jump URL, owner mention and visible buttons on the installed version. Test package-first/closure-first, draft/incomplete/no push, duplicate/restart, transport recovery and independent sequences. Let the owner click Open, then Close and confirm on the identified TEST round. Stop at Publish/Hold without publishing race results or creating a sanction. Mark the flow READY only after actual tagged-message/button evidence; offline tests and HTTP 200 are partial evidence.
+
 ## Read first
 
 Read [PENALTY_SYSTEM.md](PENALTY_SYSTEM.md) for the current approved public penalty text. Preserve its native animated alert emoji. Keep the existing machine sanction keys and distinguish a no-action review decision from an applied sanction.
@@ -182,9 +225,9 @@ A shared Discord panel must keep drafts bound to their initiating actor. Bind na
 
 ## Owner closure and final-results release
 
-Implement the current SCHEDULE.md and OWNER_DECISIONS.md rule: owner-only **Close Stewarding Review** in CM for the selected championship, round and current review revision. Closure is the final-publication authorization, including zero penalties. Reuse the same backend for a Discord equivalent if present. Applying a sanction or reaching Sunday evening does not close the round. Remove the older 3,600-second auto-validation path and any pending timer for this workflow.
+Implement the current SCHEDULE.md and OWNER_DECISIONS.md rule: owner-only **Close Stewarding Review** in CM for the selected championship, round and current review revision. Closure establishes final-results eligibility, including zero penalties; the separate owner Publish/Hold decision is still required. Reuse the same backend for a Discord equivalent if present. Applying a sanction or reaching Sunday evening does not close the round. Remove the older 3,600-second auto-validation path and any pending timer for this workflow.
 
-After closure, verified numeric application and matching ChatGPT-authored content, start the ordered final sequences without another hour wait. If verification/content is missing, preserve the closure for that review revision and show its actual blocker. A changed review/result revision invalidates closure and content; require renewed explicit closure for that revision. Persist closure and publish state, avoid duplicates on restart, and enforce owner authorization server-side. Ready notifications are informational; they never start silent auto-publication.
+After closure, verified numeric application, matching ChatGPT-authored content and the notification's owner Publish decision, start the ordered final sequences without another hour wait. If verification/content is missing, preserve the closure for that review revision and show its actual blocker. A changed review/result revision invalidates closure and content; require renewed explicit closure for that revision. Persist closure and publish state, avoid duplicates on restart, and enforce owner authorization server-side. Ready notifications require a separate owner Publish/Hold decision; they never start silent auto-publication.
 
 ## Delivery requirements
 
@@ -264,13 +307,13 @@ For every group, import every authored sequence, post and asset at one pinned so
 
 When a newly authored group/revision is available and validated, send an owner-tagged Discord readiness notification in the configured alerts destination: group, championship, round/date, source revision, exact included sequences/posts, current blockers, earliest release and the actual CM preview link or stable ID. Never invent a preview URL. Include owner-only Publish/Approve and Hold controls (equivalent Yes/No). Holding must persist and must never publish through silence. Approval cannot bypass time, pre-race source approval, ACSM verification, closure or dependency gates.
 
-Reuse prior explicit approval of the same unchanged pre-race pack; do not impose a second redundant validation cycle for its briefing/short announcement. For Final Results, Close Race Review / Close Stewarding Review is itself the owner's final-publication Yes; do not add a second mandatory approval or timer after closure. Before closure, a ready notification may offer Review and Close for its exact round/revision; Hold preserves the block. After valid closure, the notification is informational and matching content may resume when remaining prerequisites are satisfied.
+Reuse source-side editorial approval of the same unchanged pre-race pack; do not impose another editorial validation cycle. Discord Publish/Hold is the distinct delivery authorization. For Final Results, Close Stewarding Review establishes eligibility only. After valid same-round closure and complete current content, send the owner-tagged Publish/Hold notification. Publish never bypasses remaining verification, timing or dependency gates; no timer substitutes for it.
 
 Persist group/revision notification identity and message ID. Edit/reconcile the existing notification on amendments and retries; no repeated owner ping or duplicate alert for the same revision after restart. New content/review revisions invalidate affected approvals according to existing contracts.
 
 ### Producer-to-CM availability signal
 
-After ChatGPT commits a complete validated authored package, CM must discover it reliably through the existing bounded refresh and manual Refresh now. Inspect whether a real supported private push/refresh mechanism already exists. Reuse it if present, acknowledge the imported commit and perform full validation before readiness. If no such mechanism exists, report this explicitly and use the existing polling fallback; do not invent an endpoint or claim GitHub commit is a delivered push. A signal only requests import; it never authorizes Discord publication or ACSM mutations.
+After ChatGPT commits a complete validated authored package, the push workflow described in this document requests authenticated pinned import automatically. Configure and verify its HTTPS relay, secrets and installed CM receiver before calling it active. Retain bounded refresh as fallback. An Actions run is not a received delivery: record its ID, CM acknowledgment/import SHA and Discord receipt separately. A signal never authorizes publication or ACSM mutations.
 
 ChatGPT remains the author. CM imports finished text/posters and does not generate substitutes. Scheduled authoring requires a separately verified execution arrangement; a feed reader alone does not make ChatGPT run at future times. Verify any existing reminder/production arrangement before claiming timely autonomous authoring.
 

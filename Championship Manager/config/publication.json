@@ -142,11 +142,13 @@
   },
   "publication_approval": {
     "actor": "owner_user_id",
-    "mode": "explicit_round_stewarding_closure",
+    "mode": "explicit_owner_publish_after_round_closure",
     "timeout_seconds": 0,
     "auto_validate_without_owner": false,
     "manual_publication_control": "owner_only",
-    "revision_change_invalidates_closure": true
+    "revision_change_invalidates_closure": true,
+    "closure_grants_publication_approval": false,
+    "ready_notification_controls": ["Publish", "Hold"]
   },
   "explicit_owner_approval": {
     "phases": [
