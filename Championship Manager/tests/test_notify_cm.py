@@ -82,6 +82,28 @@ class NotificationTransportTests(unittest.TestCase):
                 sender.main()
             opener.assert_not_called()
 
+    def test_actions_payload_without_changed_files_resolves_exact_push_range(self):
+        response = self.response()
+        response.read.return_value = json.dumps({"files": [
+            {"filename": "Championship Manager/catalog.json"}]}).encode()
+        payload = {"ref": "refs/heads/main", "before": "a" * 40, "after": "b" * 40,
+                   "repository": {"full_name": sender.REPOSITORY}, "commits": [{"id": "b" * 40}]}
+        with patch.dict(sender.os.environ, {"GITHUB_EVENT_NAME": "push", "GITHUB_EVENT_PATH": "fixture"}), \
+                patch.object(sender.Path, "read_text", return_value=json.dumps(payload)), \
+                patch.object(sender.urllib.request, "urlopen", return_value=response) as fetch:
+            discovered = sender.signal()
+        self.assertTrue(sender.relevant(discovered))
+        self.assertEqual(discovered["after"], "b" * 40)
+        self.assertTrue(fetch.call_args.args[0].full_url.endswith("compare/" + "a" * 40 + "..." + "b" * 40))
+        response.read.return_value = json.dumps({"files": [
+            {"filename": "Championship Manager/VSC_INTEGRATION.md"}]}).encode()
+        with patch.dict(sender.os.environ, {"GITHUB_EVENT_NAME": "push", "GITHUB_EVENT_PATH": "fixture"}), \
+                patch.object(sender.Path, "read_text", return_value=json.dumps(payload)), \
+                patch.object(sender.urllib.request, "urlopen", return_value=response), \
+                patch.object(sender.urllib.request, "build_opener") as transport:
+            sender.main()
+        transport.assert_not_called()
+
     def test_configuration_cannot_expose_a_dashboard_or_embed_secrets_in_url(self):
         for url in ("http://fixture.invalid/hooks/github/post-results",
                     "https://fixture.invalid/", "https://user:secret@fixture.invalid/hooks/github/post-results",

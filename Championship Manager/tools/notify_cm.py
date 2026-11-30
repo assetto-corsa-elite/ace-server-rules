@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -30,7 +31,29 @@ def signal():
     event = os.environ["GITHUB_EVENT_NAME"]
     if event == "push":
         payload = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-        if payload.get("ref") != "refs/heads/main" or not relevant(payload):
+        if payload.get("ref") != "refs/heads/main":
+            print("Unconfigured branch; no CM signal sent.")
+            return None
+        # Actions push payloads omit commit added/modified/removed file lists.
+        if not any(field in commit for commit in payload.get("commits", [])
+                   for field in ("added", "modified", "removed")):
+            before, after = payload.get("before", ""), payload.get("after", "")
+            if not all(re.fullmatch(r"[a-f0-9]{40}", sha) for sha in (before, after)):
+                raise RuntimeError("A complete GitHub push revision range is required.")
+            endpoint = f"commits/{after}" if before == "0" * 40 else f"compare/{before}...{after}"
+            request = urllib.request.Request(
+                f"https://api.github.com/repos/{REPOSITORY}/{endpoint}",
+                headers={"Accept": "application/vnd.github+json", "User-Agent": "ACE-CM-import",
+                         "Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                files = json.load(response).get("files")
+            if not isinstance(files, list) or not all(
+                    isinstance(item, dict) and isinstance(item.get("filename"), str) for item in files):
+                raise RuntimeError("GitHub changed-file discovery failed; no import signal sent.")
+            payload["commits"] = [{"modified": [item["filename"] for item in files]}]
+            if len(files) >= 300 and not relevant(payload):
+                raise RuntimeError("GitHub changed-file list may be truncated; HEAD reconciliation remains required.")
+        if not relevant(payload):
             print("No publication data changed; no CM signal sent.")
             return None
         return payload

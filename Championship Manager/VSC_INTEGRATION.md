@@ -11,7 +11,7 @@ This section is the single configuration/diagnostic entry point for the producer
 
 Source: `assetto-corsa-elite/ace-server-rules`, branch `main`, directory `Championship Manager/`. Keep the existing schema: change a finished manifest's `status` from `draft` to `ready`, update its revision and content/asset hashes, and update its matching entry and hash in `catalog.json` **in the same commit**. Complete text, PNGs, declared sizes, presentation, references and protected-phase source approvals must validate. Ready Final Results also require their approved source review/result references. No new schema state or manual “notify CM” command is introduced.
 
-The `Notify Championship Manager` Actions workflow runs on content pushes automatically. Documentation-only changes do not send an import signal. Draft/incomplete packages do not tag anyone. A later completing push triggers reevaluation. A missing/invalid sequence is diagnosed separately and cannot block unrelated complete sequences; actual `requires_sequences` delivery dependencies still block dependent publications, never unrelated ones.
+The `Notify Championship Manager` Actions workflow runs on content pushes automatically. Actions push payloads omit commit file lists: the sender resolves changed filenames through GitHub's comparison API at the exact `before` / `after` revisions before signing the signal. Documentation-only changes do not send an import signal. Draft/incomplete packages do not tag anyone. A later completing push triggers reevaluation. A missing/invalid sequence is diagnosed separately and cannot block unrelated complete sequences; actual `requires_sequences` delivery dependencies still block dependent publications, never unrelated ones.
 
 ### Webhook configuration
 
